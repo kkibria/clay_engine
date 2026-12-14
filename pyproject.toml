@@ -20,6 +20,7 @@ fixfm = "clay_engine:main"
 fixsum = "clay_engine.scan:main"
 hydrate = "clay_engine.hydrate:main"
 deploy = "clay_engine.deploy:main"
+validate = "clay_engine.validate:main"
 
 [build-system]
 requires = ["uv_build>=0.9.15,<0.10.0"]

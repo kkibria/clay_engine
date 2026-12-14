@@ -55,7 +55,7 @@ Two details matter:
 
 - Interpolation shortens vectors, so the fragment shader should
   `normalize()` the interpolated normal before use.
-- The normal must be transformed by the normal matrix (Chapter 3), not by the
+- The normal must be transformed by the normal matrix (Chapter 4), not by the
   model matrix.
 
 Clay's vertex shader does exactly this:
@@ -159,13 +159,13 @@ vec3 normal_decode(vec2 enc)
 	float f = dot(fenc, fenc);
 	float g = sqrt(1.0 - f / 4.0);
 	vec3 n;
-	n.xy = fenc * g;
+	n.xy = fenc*g;
 	n.z = 1 - f / 2;
 	return n;
 }
 ```
 
-We will unpack the math in Chapter 20. For now, notice the trade: half the
+We will unpack the math in Chapter 21. For now, notice the trade: half the
 memory, some precision loss, and a dithering step (adding tiny patterned noise
 to hide banding).
 

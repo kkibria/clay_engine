@@ -4,27 +4,28 @@ docs="""
 
 1. What a Renderer Does
 2. Meet the Clay Engine
-3. Geometry, Matrices, and Spaces
-4. Rasterization and the Depth Buffer
-5. Normals, Interpolation, and Faces
-6. Textures and Sampling
-7. Color and Hue Shifts
-8. Matcaps and Baked Lighting
-9. Shading with Matcaps in Clay
-10. Matcaps as GPU Data
-11. Draw Manager Vocabulary
-12. The Clay Data Model
-13. Passes, Shaders, and GPU State
-14. Materials Packed into a UBO
-15. The Frame Lifecycle
-16. Objects, Particles, and Hair Strands
-17. Ambient Occlusion in Screen Space
-18. The Alchemy SSAO Algorithm
-19. Ground-Truth Ambient Occlusion
-20. The Deferred Prepass
-21. Deferred Shading and Depth
-22. Anti-Aliasing with FXAA
-23. One Frame in Clay
-24. Performance as a Design Goal
-25. What Clay Teaches About Easy Rendering
+3. The Shader Language
+4. Geometry, Matrices, and Spaces
+5. Rasterization and the Depth Buffer
+6. Normals, Interpolation, and Faces
+7. Textures and Sampling
+8. Color and Hue Shifts
+9. Matcaps and Baked Lighting
+10. Shading with Matcaps in Clay
+11. Matcaps as GPU Data
+12. Draw Manager Vocabulary
+13. The Clay Data Model
+14. Passes, Shaders, and GPU State
+15. Materials Packed into a UBO
+16. The Frame Lifecycle
+17. Objects, Particles, and Hair Strands
+18. Ambient Occlusion in Screen Space
+19. The Alchemy SSAO Algorithm
+20. Ground-Truth Ambient Occlusion
+21. The Deferred Prepass
+22. Deferred Shading and Depth
+23. Anti-Aliasing with FXAA
+24. One Frame in Clay
+25. Performance as a Design Goal
+26. What Clay Teaches About Easy Rendering
 """

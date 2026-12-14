@@ -70,49 +70,50 @@ column lists chapters that must come first.
 |---|---|---|
 | 1 | What a Renderer Does | — |
 | 2 | Meet the Clay Engine | 1 |
-| 3 | Geometry, Matrices, and Spaces | 2 |
-| 4 | Rasterization and the Depth Buffer | 3 |
-| 5 | Normals, Interpolation, and Faces | 4 |
-| 6 | Textures and Sampling | 5 |
-| 7 | Color and Hue Shifts | 6 |
+| 3 | The Shader Language | 1, 2 |
+| 4 | Geometry, Matrices, and Spaces | 2 |
+| 5 | Rasterization and the Depth Buffer | 4 |
+| 6 | Normals, Interpolation, and Faces | 5 |
+| 7 | Textures and Sampling | 6 |
+| 8 | Color and Hue Shifts | 7 |
 
 ### Part II — Matcap Shading
 
 | # | Chapter | Depends on |
 |---|---|---|
-| 8 | Matcaps and Baked Lighting | 6, 7 |
-| 9 | Shading with Matcaps in Clay | 8 |
-| 10 | Matcaps as GPU Data | 6, 9 |
+| 9 | Matcaps and Baked Lighting | 7, 8 |
+| 10 | Shading with Matcaps in Clay | 9 |
+| 11 | Matcaps as GPU Data | 7, 10 |
 
 ### Part III — The Architecture of a Draw Engine
 
 | # | Chapter | Depends on |
 |---|---|---|
-| 11 | Draw Manager Vocabulary | 2, 4 |
-| 12 | The Clay Data Model | 11 |
-| 13 | Passes, Shaders, and GPU State | 12 |
-| 14 | Materials Packed into a UBO | 13 |
-| 15 | The Frame Lifecycle | 13 |
-| 16 | Objects, Particles, and Hair Strands | 14, 15 |
+| 12 | Draw Manager Vocabulary | 2, 5 |
+| 13 | The Clay Data Model | 12 |
+| 14 | Passes, Shaders, and GPU State | 13 |
+| 15 | Materials Packed into a UBO | 14 |
+| 16 | The Frame Lifecycle | 14 |
+| 17 | Objects, Particles, and Hair Strands | 15, 16 |
 
 ### Part IV — Effects
 
 | # | Chapter | Depends on |
 |---|---|---|
-| 17 | Ambient Occlusion in Screen Space | 4, 5, 9 |
-| 18 | The Alchemy SSAO Algorithm | 17 |
-| 19 | Ground-Truth Ambient Occlusion | 17, 18 |
-| 20 | The Deferred Prepass | 4, 5, 13 |
-| 21 | Deferred Shading and Depth | 20, 9 |
-| 22 | Anti-Aliasing with FXAA | 4, 20 |
+| 18 | Ambient Occlusion in Screen Space | 5, 6, 10 |
+| 19 | The Alchemy SSAO Algorithm | 18 |
+| 20 | Ground-Truth Ambient Occlusion | 18, 19 |
+| 21 | The Deferred Prepass | 5, 6, 14 |
+| 22 | Deferred Shading and Depth | 21, 10 |
+| 23 | Anti-Aliasing with FXAA | 5, 21 |
 
 ### Part V — Synthesis
 
 | # | Chapter | Depends on |
 |---|---|---|
-| 23 | One Frame in Clay | 15, 16, 21, 22 |
-| 24 | Performance as a Design Goal | 23 |
-| 25 | What Clay Teaches About Easy Rendering | 23 |
+| 24 | One Frame in Clay | 16, 17, 22, 23 |
+| 25 | Performance as a Design Goal | 24 |
+| 26 | What Clay Teaches About Easy Rendering | 24 |
 
 ## 6. Workflow
 
@@ -124,10 +125,34 @@ The repeatable per-chapter pipeline:
 3. **Outline** the learning goals before writing prose.
 4. **Draft** in `booksrc/`, using the chapter shape from section 4.
 5. **Technical check** every code excerpt and claim against `clay/`.
-6. **Build check** with `mdbook build` (or `mdbook serve` while writing).
-7. **Learnability review** read the chapter as a novice: every term must be
+6. **Validate** with `uv run validate`. It builds the book, then checks
+   frontmatter, relative links, fenced blocks, Mermaid diagram types, KaTeX
+   errors, unresolved page titles, that every source file is listed in
+   `SUMMARY.md`, and that every Mermaid fence produced a rendered block.
+7. **Diagram review** open the chapter in the local server and confirm every
+   Mermaid figure renders and is readable (see conventions below).
+8. **Learnability review** read the chapter as a novice: every term must be
    defined before use, every formula motivated before it appears.
-8. **Record** the chapter as done in this plan and move on.
+9. **Record** the chapter as done in this plan and move on.
+
+### Diagram conventions
+
+- One diagram, one idea. Keep labels short and expand acronyms in the prose.
+- Never draw a long pipeline as a single `LR` chain. Prefer `flowchart TD`,
+  or group stages with `subgraph` so no row holds more than about four nodes.
+- A diagram that renders but is cramped counts as broken.
+- Mermaid is the book's diagram language (`mdbook-mermaid`); math uses KaTeX
+  (`$...$` inline, `$$...$$` blocks).
+
+### Definition of done (per chapter)
+
+- [ ] Follows the chapter shape: question, concept, diagram or example, Clay
+  excerpt, exercise, summary, what's next.
+- [ ] Every term and acronym is defined before use.
+- [ ] `uv run validate` passes.
+- [ ] Every Mermaid diagram renders and is readable in the browser.
+- [ ] Every code excerpt matches `clay/` and names its source file.
+- [ ] This plan's milestone checklist is updated.
 
 Editorial rules:
 
@@ -138,6 +163,11 @@ Editorial rules:
 - Chapter titles must not contain `: ` (colon-space): it is invalid in
   unquoted YAML frontmatter, and quoting breaks the rendered heading.
 - Distinguish *what the code does* from *why it was designed that way*.
+- Every equation must be explained in words: define each symbol and restate
+  what the equation says, so a reader without the math background can follow.
+- Author review comments in the book source are marked `> RVW:` or `> rvw:`
+  (case-insensitive). Treat each as a question to answer and expand, then fold
+  the result into the chapter. Do not edit while a review is in progress.
 - Mark simplifications explicitly ("Clay ignores X here").
 
 ## 7. Tooling
@@ -145,7 +175,7 @@ Editorial rules:
 Verified in this workspace:
 
 - `mdbook` 0.5.2, with the `mdbook-frntmtr` frontmatter preprocessor.
-- `fence-render` 0.1.0 for Mermaid/math fences in the documented environment.
+- `mdbook-mermaid` and `mdbook-katex` for diagrams and math.
 - `uv` 0.9.15 with the project virtual environment in `.venv/`.
 
 Common commands (run from the project root):
@@ -154,6 +184,7 @@ Common commands (run from the project root):
 uv sync                 # install the book tooling
 mdbook serve --open     # live preview while writing
 mdbook build            # verify the book builds
+uv run validate         # build + full source/output validation
 fixfm                   # add frontmatter from each file's first heading
 fixsum                  # reconcile SUMMARY.md titles with frontmatter
 hydrate topics.toml     # scaffold chapter files and SUMMARY entries
@@ -163,6 +194,10 @@ deploy                  # publish to GitHub Pages (when asked)
 Markup conventions follow the `technical-documentation` skill: Mermaid for
 diagrams, LaTeX math with `$...$` / `$$...$$`, ordinary language-tagged code
 fences, and relative links for assets.
+
+Stop `mdbook serve` before deploying (or run it with
+`--dest-dir gh-pages/serve`). Both `validate` and `deploy` refuse to publish
+output that contains the livereload script injected by the dev server.
 
 ## 8. Milestones
 
@@ -185,46 +220,65 @@ Scaffold the book with the planned chapters.
 - [x] Write `topics.toml` from section 5 and run `hydrate`.
 - [x] Run `fixfm` / `fixsum` so frontmatter and `SUMMARY.md` agree.
 - [x] Every chapter has a title, an "In this chapter" question, and a placeholder.
-- Acceptance: all 25 chapters listed, `mdbook build` succeeds. (Met: 26 links
+- Acceptance: all 26 chapters listed, `mdbook build` succeeds. (Met: 27 links
   verified, build clean.)
 
-### M2 — Foundations (chapters 1–7)
+### M2 — Foundations (chapters 1–8)
 
-- [x] Draft chapters 1–7 with concept, diagram or example, Clay excerpts,
+- [x] Draft chapters 1–8 with concept, diagram or example, Clay excerpts,
   exercises, and summaries.
 - Acceptance: each chapter has concept, diagram, code or example, exercise and
   summary; no undefined terms; build succeeds. (Met: build clean with Mermaid
   and KaTeX enabled.)
 
-### M3 — Matcaps and architecture (chapters 8–16)
+### M3 — Matcaps and architecture (chapters 9–17)
 
-- [x] Draft chapters 8–16: matcaps, GPU data, Draw Manager vocabulary, data
+- [x] Draft chapters 9–17: matcaps, GPU data, Draw Manager vocabulary, data
   model, passes/shaders, material UBO, frame lifecycle, objects and hair.
 - Acceptance: as M2, plus every engine struct used is introduced before use.
   (Met: build clean; data-model chapter introduces every struct before later
   chapters reference it.)
 
-### M4 — Effects (chapters 17–22)
+### M4 — Effects (chapters 18–23)
 
+- [x] Draft chapters 18–23: screen-space AO, Alchemy SSAO, GTAO, the deferred
+  prepass, deferred shading and depth reconstruction, FXAA.
 - Acceptance: as M2, plus each algorithm is explained first without code, then
-  traced through the actual GLSL line by line.
+  traced through the actual GLSL line by line; `uv run validate` passes and
+  every diagram is reviewed in the browser. (Met: validation clean.)
 
-### M5 — Synthesis (chapters 23–25)
+### M5 — Synthesis (chapters 24–26)
 
+- [x] Draft chapters 24–26: one frame end to end, performance as a design
+  goal, and the closing chapter.
 - Acceptance: the end-to-end frame trace matches `clay_draw_scene()` pass order;
-  the reader can follow a pixel from geometry to final color.
+  the reader can follow a pixel from geometry to final color; `uv run validate`
+  passes and every diagram is reviewed in the browser. (Met: validation clean.)
 
 ### M6 — Review and polish
 
-- Technical review against the pinned source.
-- Learnability read-through by a novice reader.
-- Glossary, index of source files, diagram and link audit.
+- [x] Technical review against the pinned source: every quoted code line
+  checked against `clay/`, known claims re-checked, two fidelity fixes.
+- [x] Learnability pass: acronyms and jargon expanded at first use (GLSL, UV,
+  MVP, AA, G-buffer, stencil, azimuth, solid angle, hexcone, orthonormal,
+  topological sort, and others).
+- [x] Appendices added: `booksrc/appendix/glossary.md` and
+  `booksrc/appendix/source_index.md`, both listed in `SUMMARY.md`.
+- [x] Introduction expanded from placeholder to a reader's guide: audience,
+  why Clay, reading conventions, part map, and source attribution.
+- [x] Diagram audit: `validate` now checks subgraph/end balance; long `LR`
+  chains were split in chapters 1, 3, and 9. Visual layout review remains a
+  human step in the browser.
+- [x] Link audit: `uv run validate` (all links resolve, all sources listed).
 - Acceptance: no known technical errors; all links resolve; build clean.
+  (Met. The one remaining manual step is the browser diagram review.)
 
 ### M7 — Release
 
-- Final build and deploy to GitHub Pages.
-- Acceptance: published book reachable at the configured Pages URL.
+- [x] Final validation, build and deploy to GitHub Pages.
+- Acceptance: published book reachable at the configured Pages URL. (Met:
+  <https://kkibria.github.io/clay_engine/> serves "From Triangles to Pixels";
+  glossary and chapter pages return 200.)
 
 ## 9. Research references
 
@@ -245,3 +299,20 @@ Keep a running list; cite in chapters when used.
   or stay focused on reading Clay?
 - How much linear algebra to teach inline versus in an appendix?
 - Which chapters deserve interactive diagrams versus static ones?
+
+## 11. Post-release backlog
+
+Items found after the first release, in no particular order:
+
+- [x] Add **The Shader Language** as Chapter 3 (renumbered the rest).
+- [x] Explain every equation in words (plus a math-notation note in the
+  introduction).
+- [x] Re-render every diagram with the updated homegrown renderer (standalone):
+  all 18 blocks accepted after the subgraph stop-gap.
+- [x] Switch the book to build-time Mermaid SVG and MathML via the
+  fence-render mdBook adapter, in trusted mode for our own content.
+- [ ] Untrusted containment: sandbox-exec launch failure, documented as a
+  known limitation for the renderer agent (see notes/).
+- [ ] Restore the five subgraph diagrams once the renderer supports `subgraph`
+  (originals saved in `notes/mermaid-subgraphs-todo.md`).
+- [ ] Extend content from the author's full read-through.

@@ -30,7 +30,7 @@ room's space.
 Graphics uses a chain of spaces:
 
 ```mermaid
-flowchart LR
+flowchart TD
     O[Object space] --> W[World space]
     W --> V[View space]
     V --> C[Clip space]
@@ -67,12 +67,20 @@ T = \begin{pmatrix}
 \end{pmatrix}
 $$
 
+The upper-left $3 \times 3$ block is the identity, so $x$, $y$ and $z$ are
+untouched; the last column holds the translation; the bottom row keeps the
+fourth coordinate at $1$.
+
 Applying it to a point is a matrix-vector product:
 
 $$
 T \begin{pmatrix} x \\ y \\ z \\ 1 \end{pmatrix}
 = \begin{pmatrix} x + t_x \\ y + t_y \\ z + t_z \\ 1 \end{pmatrix}
 $$
+
+Each output component is the dot product of a row of $T$ with the input vector:
+the first row gives $1\cdot x + 0\cdot y + 0\cdot z + t_x\cdot 1 = x + t_x$, and
+similarly for the others.
 
 Rotations and scales have no translation column. A scale by $(s_x, s_y, s_z)$:
 
@@ -84,6 +92,10 @@ s_x & 0 & 0 & 0 \\
 0 & 0 & 0 & 1
 \end{pmatrix}
 $$
+
+Each diagonal entry scales one axis independently; the zeros elsewhere mean the
+axes do not mix. Setting $s_x = s_y = s_z = 1$ gives the identity matrix, which
+changes nothing.
 
 The power of matrices is **composition**: if you want to scale, then rotate,
 then translate, you multiply the matrices once and apply the product to every
@@ -111,7 +123,7 @@ The fourth component, $w$, has a second job: **perspective**. A projection
 matrix puts something proportional to depth into $w$, and the hardware later
 divides by it. More on that below.
 
-## The MVP chain
+## The model-view-projection (MVP) chain
 
 For each vertex, the GPU typically computes:
 
@@ -202,7 +214,7 @@ Read it line by line:
 - The normal is treated as a direction (`mat3`, no translation) and normalized.
 
 The `#ifdef` block is about flat versus smooth shading, which is the subject of
-Chapter 5. For now, note that the vertex shader's output `normal` will be
+Chapter 6. For now, note that the vertex shader's output `normal` will be
 interpolated across the triangle by the rasterizer.
 
 ## Exercise

@@ -59,15 +59,15 @@ if (geom) {
 ```mermaid
 flowchart TD
     O[Object] --> R{Renderable?}
-    R -- no --> X[Skip]
-    R -- yes --> M{Active and shading mode?}
-    M -- yes --> X
-    M -- no --> P[Particles if mesh]
+    R -->|no| X[Skip]
+    R -->|yes| M{Active and shading mode?}
+    M -->|yes| X
+    M -->|no| P[Particles if mesh]
     P --> V{Visible in context?}
-    V -- no --> X
-    V -- yes --> G{Batch available?}
-    G -- no --> X
-    G -- yes --> S[Get shading group]
+    V -->|no| X
+    V -->|yes| G{Batch available?}
+    G -->|no| X
+    G -->|yes| S[Get shading group]
     S --> C[Sculpt or object call]
 ```
 

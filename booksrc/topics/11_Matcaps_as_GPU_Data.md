@@ -10,7 +10,7 @@ title: Matcaps as GPU Data
 
 > How do many matcaps live on the GPU at once?
 
-In Chapter 9 we saw the shader side: `texture(matcaps, vec3(texco, matcap_index))`.
+In Chapter 10 we saw the shader side: `texture(matcaps, vec3(texco, matcap_index))`.
 This chapter follows the matcaps from Blender's icon system to that lookup: how
 they are packed, how their average colors are computed, and how the engine
 avoids rebinding the same resources for every material.
@@ -127,7 +127,7 @@ DRW_TEXTURE_FREE_SAFE(e_data.matcap_array);
 ```
 
 Shaders and matcaps outlive individual frames; per-frame material data does
-not. Chapter 12 maps that ownership in detail.
+not. Chapter 13 maps that ownership in detail.
 
 ## Exercise
 

@@ -10,7 +10,7 @@ title: Shading with Matcaps in Clay
 
 > How does Clay turn a surface normal into a matcap lookup?
 
-Chapter 8 explained the idea. Now we read the code. Clay's entire surface
+Chapter 9 explained the idea. Now we read the code. Clay's entire surface
 shading function is about twenty lines of GLSL, and every line has a reason.
 
 ## The shading function
@@ -55,8 +55,8 @@ Let's take it piece by piece.
 
 `matcap_rotation` is a 2D unit vector: $(\cos \theta, \sin \theta)$, computed on
 the CPU from the user's rotation slider. `rotY` is that vector turned 90°:
-$(-\sin \theta, \cos \theta)$. Together they form an orthonormal basis of the 2D
-plane.
+$(-\sin \theta, \cos \theta)$. Together they form an orthonormal basis (two
+perpendicular unit vectors) of the 2D plane.
 
 The two dot products project the normal's $xy$ onto that basis. In matrix form:
 
@@ -67,8 +67,10 @@ $$
 \begin{pmatrix} n_x \\ n_y \end{pmatrix}
 $$
 
-So rotation is just a change of coordinates: the matcap is sampled as if the
-normal had been rotated by $-\theta$. This lets the user spin the lighting
+The matrix is a rotation: its two rows are the basis vectors, and multiplying by
+it re-expresses the normal in the rotated frame. So rotation is just a change of
+coordinates: the matcap is sampled as if the normal had been rotated by
+$-\theta$. This lets the user spin the lighting
 around the object without editing the matcap.
 
 Then `* .49 + .5` maps $[-1, 1]$ to $[0.01, 0.99]$.
@@ -118,7 +120,7 @@ highlight would change its tint, so highlights go last and stay neutral.
 hue_sat(matcap_hsv.x, matcap_hsv.y, matcap_hsv.z, col);
 ```
 
-Chapter 7 covered the math. In the UBO, the hue is offset by $0.5$ and
+Chapter 8 covered the math. In the UBO, the hue is offset by $0.5$ and
 saturation/value are doubled, so the UI's neutral values map to "no change".
 
 ## The main function
@@ -160,23 +162,21 @@ There are two paths:
 - **Forward path** (the `#else`): the fragment shader runs on the triangle
   itself. `N` is the interpolated normal, `depth` comes from `gl_FragCoord.z`.
 - **Deferred path**: the fragment is a fullscreen quad. There is no triangle
-  normal; instead we fetch the normal and material id that the prepass wrote
-  into the G-buffer. `texelFetch` reads exact texels, no filtering. Material id
-  zero means "nothing was drawn here", so the pixel is discarded. Negative ids
+  normal; instead we fetch the normal and material id (the index that selects
+  this pixel's material parameters) that the prepass wrote into the G-buffer
+  (the set of textures a deferred renderer fills). `texelFetch` reads exact
+  texels, no filtering. Material id zero means "nothing was drawn here", so the
+  pixel is discarded. Negative ids
   encode back faces, which are flipped back.
 
 `get_view_space_from_depth` reconstructs a 3D position from the 2D screen
-coordinate and depth; we will derive it in Chapter 21.
+coordinate and depth; we will derive it in Chapter 22.
 
 ```mermaid
-flowchart LR
-    N[Normal] --> R[Rotate]
-    R --> M[Map to disc]
-    M --> T[Matcap fetch]
-    T --> A[Cavity tint]
-    A --> H[Hue / saturation]
-    H --> E[Edge highlight]
-    E --> O[Output color]
+flowchart TD
+    N[Normal] --> R[Rotate] --> M[Map to disc] --> T[Matcap fetch]
+    A[Cavity tint] --> H[Hue / saturation] --> E[Edge highlight] --> O[Output color]
+    T --> A
 ```
 
 ## Exercise

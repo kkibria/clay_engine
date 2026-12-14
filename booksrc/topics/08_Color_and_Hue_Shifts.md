@@ -40,8 +40,9 @@ HSV re-describes a color as:
 - **Saturation** $s \in [0, 1]$: how far from gray.
 - **Value** $v \in [0, 1]$: how bright.
 
-Geometrically, RGB is a cube and HSV is a hexcone inside it: value is height,
-saturation is distance from the gray axis, hue is angle.
+Geometrically, RGB is a cube and HSV is a hexcone inside it (a cone with a
+hexagonal cross-section): value is height, saturation is distance from the gray
+axis, hue is angle.
 
 This parameterization matches how people think about color adjustments:
 
@@ -63,8 +64,11 @@ v = c_{max}, \qquad
 s = \begin{cases} \Delta / c_{max} & c_{max} \neq 0 \\ 0 & \text{otherwise} \end{cases}
 $$
 
-Hue is a piecewise function of which channel is largest; it identifies the
-sector of the color wheel. The inverse conversion reconstructs RGB from the
+In words: value is the brightest channel; saturation is how far the brightest
+channel is above the dimmest, relative to brightness ($\Delta / c_{max}$); and
+for black, where $c_{max} = 0$, saturation is defined as $0$. Hue is a
+piecewise function of which channel is largest; it identifies the sector of
+the color wheel. The inverse conversion reconstructs RGB from the
 sector and the interpolation between its two neighboring primaries.
 
 You do not need to memorize these formulas. You need to know that the conversion

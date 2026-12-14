@@ -36,10 +36,10 @@ sequenceDiagram
 
 `clay_engine_init` does four jobs:
 
-1. **Create the matcap array** if it does not exist (Chapter 10).
-2. **Compile the shader variants** if they do not exist (Chapter 13).
+1. **Create the matcap array** if it does not exist (Chapter 11).
+2. **Compile the shader variants** if they do not exist (Chapter 14).
 3. **Allocate storage and UBOs**, including the material blocks and the
-   integer array used for `mat_id` uniforms (Chapter 12).
+   integer array used for `mat_id` uniforms (Chapter 13).
 4. **Configure framebuffers and SSAO resources** for the current viewport size.
 
 The framebuffer setup is worth reading:
@@ -73,7 +73,7 @@ they are resized and recycled with the viewport.
 
 The SSAO setup computes the view-space corner vectors of the frustum from the
 inverse projection matrix, and rebuilds the sample UBO and jitter texture only
-if the sample count changed. We will unpack that math in Chapters 17–19.
+if the sample count changed. We will unpack that math in Chapters 18–20.
 
 ## cache_init: start a frame
 
@@ -93,7 +93,7 @@ handles.
 ## cache_populate: collect objects
 
 For each visible object, Clay decides how to draw it and adds a call to the
-right shading group. The details are Chapter 16, but the key outcomes are:
+right shading group. The details are Chapter 17, but the key outcomes are:
 
 - A material is packed and deduplicated, producing `mat_id`.
 - A shading group is fetched or created for that id and pass variant.

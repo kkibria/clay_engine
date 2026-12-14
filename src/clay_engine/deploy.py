@@ -162,6 +162,21 @@ def purge_worktree_contents(worktree: Path) -> None:
                 pass
 
 
+def assert_no_livereload(deploy_root: Path) -> None:
+    """Refuse to publish a build produced by the local dev server."""
+    for html in deploy_root.rglob("*.html"):
+        try:
+            text = html.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        if "__livereload" in text:
+            raise DeployError(
+                "Refusing to deploy: the build output contains the live-reload script.\n"
+                "The local `mdbook serve` is running and overwrote the build.\n"
+                "Stop it, then rerun deploy."
+            )
+
+
 def copy_audited_files(
     deploy_root: Path,
     audited_relpaths: list[str],
@@ -272,6 +287,8 @@ def main() -> int:
 
         if not paths.deploy_root.exists():
             raise DeployError(f"Build output not found: {paths.deploy_root}")
+
+        assert_no_livereload(paths.deploy_root)
 
         # Audit
         try:

@@ -2,7 +2,7 @@
 authors = ["Khan Kibria"]
 language = "en"
 src = "booksrc"
-title = "clay_engine Book"
+title = "From Triangles to Pixels"
 
 [build]
 build-dir = "gh-pages/docs"
@@ -13,18 +13,8 @@ build-dir = "gh-pages/docs"
 command = "mdbook-frntmtr"
 template = "fm.template"
 
-[preprocessor.mermaid]
-command = "mdbook-mermaid"
-
-[preprocessor.katex]
-command = "mdbook-katex"
-
-[output]
-
-[output.html]
-additional-js = ["mermaid.min.js", "mermaid-init.js"]
-
-
-#[preprocessor.svgdx]
-# local copy 
-# command = "cargo run --manifest-path D:/mdbook-svgdx/Cargo.toml --quiet"
+# Build-time Mermaid SVG and MathML from the fence-render mdBook adapter.
+# Trusted mode is an explicit operator decision for this project's own content;
+# untrusted rendering remains disabled by policy (see notes/).
+[preprocessor.fence]
+command = "fence-render mdbook --trust trusted"

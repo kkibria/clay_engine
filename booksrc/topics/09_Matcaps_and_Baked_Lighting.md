@@ -46,8 +46,8 @@ flowchart LR
 
 ## Why this works so well
 
-Matcaps are cheap: one texture fetch replaces every light, shadow, and BRDF
-calculation. They are also **art-directable**: a matcap is an image, so an
+Matcaps are cheap: one texture fetch replaces every light, shadow, and
+material-response calculation. They are also **art-directable**: a matcap is an image, so an
 artist can paint the exact look they want, and the viewport reproduces it
 faithfully.
 
@@ -74,11 +74,9 @@ $$
 The $0.49$ rather than $0.5$ keeps the coordinate just inside the circle, away
 from the edge where filtering would bleed in background pixels.
 
-Because only $n_{xy}$ matter, the matcap cannot distinguish a normal pointing
-up-left from one pointing down-right; both map into the disc, and the image is
-radially symmetric by construction. A normal pointing away from the viewer
-($n_z < 0$) is treated the same as its mirror, which is why back faces must be
-flipped first (Chapter 5).
+Because only $n_{xy}$ matter, a normal tilted toward the viewer and one tilted
+away with the same $xy$ map to the same texel; the image cannot tell them
+apart. That is why back faces must be flipped first (Chapter 6).
 
 ## Matcap versus environment map
 
@@ -89,12 +87,12 @@ into one image indexed directly by the normal. It is less flexible and far
 cheaper.
 
 Clay's hair shader actually uses a reflection-like computation, because a hair
-strand has no surface normal in the usual sense. We will see that in Chapter 16.
+strand has no surface normal in the usual sense. We will see that in Chapter 17.
 
 ## In Clay
 
 Clay uses Blender's 24 built-in matcaps, stored as one texture array
-(Chapter 10 will dig into the GPU side). The shading lookup itself is one line
+(Chapter 11 will dig into the GPU side). The shading lookup itself is one line
 of GLSL:
 
 ```glsl

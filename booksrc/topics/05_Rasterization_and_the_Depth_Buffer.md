@@ -10,7 +10,7 @@ title: Rasterization and the Depth Buffer
 
 > How do triangles become pixels, and how do we know which one is in front?
 
-Chapter 3 ended with vertices in clip space. What happens between there and a
+Chapter 4 ended with vertices in clip space. What happens between there and a
 colored pixel is the heart of the GPU: the rasterizer, the fragment shader, and
 the depth test.
 
@@ -30,8 +30,12 @@ $$
 z_{window} = \frac{z_{ndc} + 1}{2}
 $$
 
-(OpenGL's conventions; other APIs differ slightly.) The window coordinates plus
-the depth are what the rest of the pipeline works with.
+(OpenGL's conventions; other APIs differ slightly.) The formula shifts NDC from
+$[-1, 1]$ to $[0, 2]$, halves it to $[0, 1]$, then scales by the window size:
+NDC $(-1, -1)$ lands on the bottom-left corner, $(1, 1)$ on the top-right. The
+depth equation does the same for $z$: depth $0$ is the near plane and $1$ the
+far plane. Window coordinates plus depth are what the rest of the pipeline
+works with.
 
 ## Triangles to fragments
 
@@ -83,9 +87,9 @@ GPU compares its depth to the stored value:
 
 ```mermaid
 flowchart TD
-    F[Fragment arrives] --> T{new depth <= stored depth?}
-    T -- yes --> W[Write color + depth]
-    T -- no --> R[Discard fragment]
+    F[Fragment arrives] --> T{is new depth nearer?}
+    T -->|yes| W[Write color + depth]
+    T -->|no| R[Discard fragment]
 ```
 
 With the usual `LESS_EQUAL` test, the nearest surface wins regardless of draw
@@ -119,7 +123,7 @@ Every flag maps to a concept you now know:
 - `WRITE_DEPTH`: allow depth writes.
 - `DEPTH_LESS_EQUAL`: keep a fragment when its depth is less than or equal to
   what is stored.
-- `CULL_BACK`: discard triangles facing away from the camera (Chapter 5).
+- `CULL_BACK`: discard triangles facing away from the camera (Chapter 6).
 
 The depth buffer is also *reused as a texture*. Clay later reads it in the
 deferred path and in SSAO, which is why the depth attachment is passed around

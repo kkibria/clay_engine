@@ -22,7 +22,7 @@ flowchart TD
     P --> SG[Shading group]
     SG --> SH[Shader + uniforms]
     SG --> DC[Draw calls]
-    DC --> B[Batch: vertex + index buffers]
+    DC --> B["Batch (vertex + index buffers)"]
 ```
 
 **Batch** (`Gwn_Batch`)
@@ -39,6 +39,9 @@ flowchart TD
 **Shading group** (`DRWShadingGroup`)
 : A shader, its uniforms, and a list of draw calls. Everything in one group
   shares the same shader configuration.
+
+**Draw call**
+: One instruction to draw a batch with the current shader and uniforms.
 
 **Pass** (`DRWPass`)
 : A set of shading groups drawn together with a fixed GPU state: depth test,

@@ -19,7 +19,7 @@ them explains a lot of the code's shape.
 
 ```mermaid
 flowchart TD
-    G[Engine-global: e_data] -->|shared by all viewports| V1[Viewport A]
+    G[Engine-global e_data] -->|shared by all viewports| V1[Viewport A]
     G --> V2[Viewport B]
     VL[View layer data] -->|persists across viewports| V1
     VL --> V2
@@ -52,7 +52,7 @@ static struct {
 	int ubo_mat_idxs[MAX_CLAY_MAT];
 	/* To avoid useless texture and ubo binds. */
 	bool first_shgrp;
-} e_data = {NULL};
+} e_data = {NULL}; /* Engine data */
 ```
 
 Nothing here is per-frame except `first_shgrp`, which is a small piece of

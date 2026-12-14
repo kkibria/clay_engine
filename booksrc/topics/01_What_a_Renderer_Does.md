@@ -65,32 +65,32 @@ The rasterization pipeline has a few stages, and it is worth knowing their
 names because Clay's code is organized around them.
 
 ```mermaid
-flowchart LR
-    A[Scene data] --> B[Vertex processing]
-    B --> C[Primitive assembly]
-    C --> D[Rasterization]
-    D --> E[Fragment shading]
-    E --> F[Depth test and blending]
-    F --> G[Post-processing]
-    G --> H[Image]
+flowchart TD
+    A[Scene data]
+    B[Vertex processing] --> C[Primitive assembly] --> D[Rasterization]
+    D --> E[Fragment shading] --> F[Depth test and blending]
+    G[Image-space effects] --> H[Image]
+    A --> B
+    F --> G
 ```
 
 1. **Vertex processing** takes each vertex and transforms it from its own
    little coordinate system into the camera's. This is where matrices live
-   (Chapter 3).
+   (Chapter 4).
 2. **Primitive assembly** groups vertices into triangles and clips away the
    parts outside the view.
 3. **Rasterization** turns each triangle into *fragments*: candidate pixels,
-   with interpolated values (Chapter 4).
+   with interpolated values (Chapter 5).
 4. **Fragment shading** runs a small program per fragment to decide its color
-   (Chapters 5–9).
+   (Chapters 6–10).
 5. **Depth test and blending** decide whether the fragment is visible and how
-   it combines with what is already there (Chapter 4).
+   it combines with what is already there (Chapter 5).
 6. **Post-processing** works on the finished image: ambient occlusion,
-   anti-aliasing, color transforms (Chapters 17–22).
+   anti-aliasing, color transforms (Chapters 18–23).
 
-In Clay, the C file owns stage 1, the GLSL shaders own stages 4 and 6, and the
-GPU handles the fixed-function stages in between. That division is the map for
+In Clay, the C file owns stage 1, the shaders (written in GLSL, the OpenGL
+Shading Language) own stages 4 and 6, and the GPU handles the fixed-function
+stages in between. That division is the map for
 the whole book.
 
 ## Real time changes the rules
@@ -100,11 +100,13 @@ An offline renderer can spend an hour on a frame. A viewport has roughly
 where the interesting design lives:
 
 - Instead of real lights, Clay uses **matcaps** — pre-lit sphere images that
-  fake lighting with a texture lookup (Chapters 8–10).
-- Instead of true ambient occlusion, it estimates it from the depth buffer
-  (Chapters 17–19).
-- Instead of rendering at higher resolution, it smooths edges afterwards
-  (Chapter 22).
+  fake lighting with a texture lookup (Chapters 9–11).
+- Instead of true ambient occlusion (AO: the soft shadowing where surfaces
+  crowd together), it estimates **screen-space ambient occlusion (SSAO)** from
+  the depth buffer (Chapters 18–20).
+- Instead of rendering at higher resolution, it applies **fast approximate
+  anti-aliasing (FXAA)** to the finished image, finding stair-stepped edges and
+  blending them smooth (Chapter 23).
 
 None of these are cheats in the pejorative sense. They are the engineering that
 makes interactivity possible, and understanding them is the point of this book.
@@ -114,8 +116,9 @@ makes interactivity possible, and understanding them is the point of this book.
 However complicated the scene, the output is mundane: a rectangle of pixels,
 each with a red, green, blue, and alpha value. Once geometry has been turned
 into fragments, the renderer can forget 3D entirely and work in 2D. That shift
-from object space to screen space is what makes effects like SSAO and FXAA
-possible at all.
+from object space to screen space is what makes screen-space effects possible
+at all: once depth and color are just images, we can process them like any
+other picture.
 
 ## Exercise
 

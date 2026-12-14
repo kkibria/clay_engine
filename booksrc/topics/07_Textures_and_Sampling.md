@@ -33,7 +33,7 @@ The two rules that matter most are:
 ## Texture coordinates
 
 To map an image onto geometry, each vertex carries a **texture coordinate**
-(usually called $u, v$ or $s, t$). The rasterizer interpolates it across the
+(usually called UV, or $u, v$ / $s, t$). The rasterizer interpolates it across the
 triangle, and the fragment shader uses it to look up a texel:
 
 ```glsl
@@ -50,7 +50,9 @@ $$
 c = (1-f_x)(1-f_y)c_{00} + f_x(1-f_y)c_{10} + (1-f_x)f_y c_{01} + f_x f_y c_{11}
 $$
 
-where $f_x, f_y$ are the fractional parts of the coordinate. That blend is why
+where $c_{00}, c_{10}, c_{01}, c_{11}$ are the four texels around the sample and
+$f_x, f_y$ are the fractional parts of the coordinate. The four weights sum to
+$1$, so a region of constant color samples exactly that color. That blend is why
 textures look smooth instead of blocky when magnified.
 
 ## Texture arrays
@@ -109,7 +111,7 @@ In the fragment shader, the lookup is a single line:
 vec3 col = texture(matcaps, vec3(texco, matcap_index)).rgb;
 ```
 
-`texco` is a 2D coordinate computed from the surface normal (Chapter 9), and
+`texco` is a 2D coordinate computed from the surface normal (Chapter 10), and
 `matcap_index` selects which of the 24 spheres to read.
 
 Clay also uses textures for less visual purposes. The SSAO jitter texture is a

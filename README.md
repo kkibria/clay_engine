@@ -20,6 +20,8 @@ install frontmatter processor
 cargo install --git https://github.com/kkibria/mdbook-frntmtr.git
 ```
 
+make sure `fence-render` is on `PATH`; it renders Mermaid diagrams and math at build time.
+
 If you have all of the above set up, run.
 ```
 mdbook serve --open

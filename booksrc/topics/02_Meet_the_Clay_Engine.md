@@ -66,8 +66,8 @@ flowchart TD
     M --> P[Matcap shading]
     H --> P
     P --> A{SSAO needed?}
-    A -- yes --> G[Deferred prepass + shading]
-    A -- no --> F[FXAA]
+    A -->|yes| G[Deferred prepass + shading]
+    A -->|no| F[FXAA]
     G --> F
     F --> I[Viewport image]
 ```
