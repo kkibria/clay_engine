@@ -1,0 +1,316 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Matcaps and Baked Lighting - From Triangles to Pixels</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-2459343d.css">
+        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-57f2801e.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-6cf5bdff.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">From Triangles to Pixels</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="matcaps-and-baked-lighting"><a class="header" href="#matcaps-and-baked-lighting">Matcaps and Baked Lighting</a></h1>
+<h2 id="in-this-chapter"><a class="header" href="#in-this-chapter">In this chapter</a></h2>
+<blockquote>
+<p>How can a single image fake a whole lighting setup?</p>
+</blockquote>
+<p>Part I gave us geometry, rasterization, normals, textures, and color. Now we
+put them together. The <strong>matcap</strong> is Clay’s entire shading model, and it is a
+beautifully simple idea.</p>
+<h2 id="a-lit-sphere-is-a-lookup-table"><a class="header" href="#a-lit-sphere-is-a-lookup-table">A lit sphere is a lookup table</a></h2>
+<p>Imagine a perfectly smooth sphere of some material, lit by a studio setup:
+key light, fill light, rim light. Render it once, offline, from the front. The
+result is a circular image.</p>
+<p>Now stare at that image. Every pixel on the visible hemisphere corresponds to
+exactly one surface normal. The center pixel has normal <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0,1)</annotation></semantics></math> pointing at
+you; the top edge has <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,1,0)</annotation></semantics></math>; the right edge has <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0,0)</annotation></semantics></math>. The image is
+therefore a function:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><msub><mi>n</mi><mi>x</mi></msub><mo separator="true">,</mo><msub><mi>n</mi><mi>y</mi></msub><mo stretchy="false">)</mo><mo>→</mo><mtext>color</mtext></mrow><annotation encoding="application/x-tex">
+L(n_x, n_y) \rightarrow \text{color}
+</annotation></semantics></math></p>
+<p>For a <em>sphere</em>, under an orthographic view, the screen position of a point
+equals its normal’s <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math>. So the image is literally a table mapping normal
+direction to shaded color.</p>
+<p>That is a <strong>matcap</strong> (“material capture”). Instead of computing lighting per
+fragment, the renderer looks up the color that the pre-rendered sphere would
+have at that normal.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00LjAwMDAwMCAtNC4wMDAwMDAgNzgyLjAwMDAwMCA4My40NzUwMDAiIHdpZHRoPSI3ODIuMDAwMDAwIiBoZWlnaHQ9IjgzLjQ3NTAwMCI+PHRpdGxlPk5hdGl2ZSBNZXJtYWlkIGRpYWdyYW08L3RpdGxlPjxkZXNjPnsmcXVvdDtmYW1pbHkmcXVvdDs6JnF1b3Q7Zmxvd2NoYXJ0JnF1b3Q7LCZxdW90O2RpcmVjdGlvbiZxdW90OzomcXVvdDtMUiZxdW90OywmcXVvdDtub2RlcyZxdW90OzpbeyZxdW90O2lkJnF1b3Q7OiZxdW90O0MmcXVvdDssJnF1b3Q7bGFiZWwmcXVvdDs6JnF1b3Q7U2hhZGVkIGNvbG9yJnF1b3Q7LCZxdW90O3NoYXBlJnF1b3Q7OiZxdW90O3JlY3RhbmdsZSZxdW90OywmcXVvdDtzcGFuJnF1b3Q7OnsmcXVvdDtzdGFydCZxdW90Ozo5NSwmcXVvdDtlbmQmcXVvdDs6MTEwfX0seyZxdW90O2lkJnF1b3Q7OiZxdW90O0QmcXVvdDssJnF1b3Q7bGFiZWwmcXVvdDs6JnF1b3Q7RGlzYyBjb29yZGluYXRlIE4ueHkmcXVvdDssJnF1b3Q7c2hhcGUmcXVvdDs6JnF1b3Q7cmVjdGFuZ2xlJnF1b3Q7LCZxdW90O3NwYW4mcXVvdDs6eyZxdW90O3N0YXJ0JnF1b3Q7OjMzLCZxdW90O2VuZCZxdW90Ozo1Nn19LHsmcXVvdDtpZCZxdW90OzomcXVvdDtOJnF1b3Q7LCZxdW90O2xhYmVsJnF1b3Q7OiZxdW90O05vcm1hbCBOJnF1b3Q7LCZxdW90O3NoYXBlJnF1b3Q7OiZxdW90O3JlY3RhbmdsZSZxdW90OywmcXVvdDtzcGFuJnF1b3Q7OnsmcXVvdDtzdGFydCZxdW90OzoxNywmcXVvdDtlbmQmcXVvdDs6Mjh9fSx7JnF1b3Q7aWQmcXVvdDs6JnF1b3Q7VCZxdW90OywmcXVvdDtsYWJlbCZxdW90OzomcXVvdDtNYXRjYXAgdGV4dHVyZSZxdW90OywmcXVvdDtzaGFwZSZxdW90OzomcXVvdDtyZWN0YW5nbGUmcXVvdDssJnF1b3Q7c3BhbiZxdW90Ozp7JnF1b3Q7c3RhcnQmcXVvdDs6NjcsJnF1b3Q7ZW5kJnF1b3Q7Ojg0fX1dLCZxdW90O2VkZ2VzJnF1b3Q7Olt7JnF1b3Q7ZnJvbSZxdW90OzomcXVvdDtOJnF1b3Q7LCZxdW90O3RvJnF1b3Q7OiZxdW90O0QmcXVvdDssJnF1b3Q7bGFiZWwmcXVvdDs6JnF1b3Q7JnF1b3Q7LCZxdW90O3NwYW4mcXVvdDs6eyZxdW90O3N0YXJ0JnF1b3Q7OjE3LCZxdW90O2VuZCZxdW90Ozo1Nn19LHsmcXVvdDtmcm9tJnF1b3Q7OiZxdW90O0QmcXVvdDssJnF1b3Q7dG8mcXVvdDs6JnF1b3Q7VCZxdW90OywmcXVvdDtsYWJlbCZxdW90OzomcXVvdDsmcXVvdDssJnF1b3Q7c3BhbiZxdW90Ozp7JnF1b3Q7c3RhcnQmcXVvdDs6NjEsJnF1b3Q7ZW5kJnF1b3Q7Ojg0fX0seyZxdW90O2Zyb20mcXVvdDs6JnF1b3Q7VCZxdW90OywmcXVvdDt0byZxdW90OzomcXVvdDtDJnF1b3Q7LCZxdW90O2xhYmVsJnF1b3Q7OiZxdW90OyZxdW90OywmcXVvdDtzcGFuJnF1b3Q7OnsmcXVvdDtzdGFydCZxdW90Ozo4OSwmcXVvdDtlbmQmcXVvdDs6MTEwfX1dLCZxdW90O2dyb3VwcyZxdW90OzpbXX08L2Rlc2M+PHBvbHlsaW5lIHBvaW50cz0iMTYwLjAwMDAwMCwzNy43Mzc1MDAgMTg1LjAwMDAwMCwzNy43Mzc1MDAgMjEwLjAwMDAwMCwzNy43Mzc1MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiPjwvcG9seWxpbmU+PHBhdGggZD0iTTIwMiA0MS43Mzc1IEwyMTAgMzcuNzM3NSBMMjAyIDMzLjczNzVaIiBmaWxsPSIjMzM0MTU1IiBzdHJva2U9IiMzMzQxNTUiPjwvcGF0aD48cG9seWxpbmUgcG9pbnRzPSIzNjIuMDAwMDAwLDM3LjczNzUwMCAzODcuMDAwMDAwLDM3LjczNzUwMCA0MTIuMDAwMDAwLDM3LjczNzUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSI+PC9wb2x5bGluZT48cGF0aCBkPSJNNDA0IDQxLjczNzUgTDQxMiAzNy43Mzc1IEw0MDQgMzMuNzM3NVoiIGZpbGw9IiMzMzQxNTUiIHN0cm9rZT0iIzMzNDE1NSI+PC9wYXRoPjxwb2x5bGluZSBwb2ludHM9IjU2NC4wMDAwMDAsMzcuNzM3NTAwIDU4OS4wMDAwMDAsMzcuNzM3NTAwIDYxNC4wMDAwMDAsMzcuNzM3NTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS41Ij48L3BvbHlsaW5lPjxwYXRoIGQ9Ik02MDYgNDEuNzM3NSBMNjE0IDM3LjczNzUgTDYwNiAzMy43Mzc1WiIgZmlsbD0iIzMzNDE1NSIgc3Ryb2tlPSIjMzM0MTU1Ij48L3BhdGg+PHJlY3QgeD0iOC4wMDAwMDAiIHk9IjE2LjgwMDAwMCIgd2lkdGg9IjE1Mi4wMDAwMDAiIGhlaWdodD0iNDEuODc1MDAwIiByeD0iMCIgZmlsbD0iI2Y3ZjlmYyIgc3Ryb2tlPSIjMzM0MTU1Ij48L3JlY3Q+PHBhdGggZD0iTTMzOCA5MzZMMzM4IDBMMTY4IDBMMTY4IDE0MDlMMzkwIDE0MDlMMTE1MiAyMDFRMTE0MCAzOTggMTE0MCA0ODVMMTE0MCAxNDA5TDEzMTIgMTQwOUwxMzEyIDBMMTA4MiAwTDMyOCAxMjAwUTMzMCAxMTM0IDMzNCAxMDY4UTMzOCAxMDAyIDMzOCA5MzZaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MC4yMTg3NTAgNDMuMjM3NTAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTEwNTMgNTQyUTEwNTMgMjU4IDkyOCAxMTlRODAzIC0yMCA1NjUgLTIwUTMyOCAtMjAgMjA3IDEyNC41UTg2IDI2OSA4NiA1NDJRODYgODIyIDIwNy41IDk2MlEzMjkgMTEwMiA1NzEgMTEwMlE4MTkgMTEwMiA5MzYgOTY1LjVRMTA1MyA4MjkgMTA1MyA1NDJaTTg2NCA1NDJRODY0IDc2NiA3OTcuNSA4NjcuNVE3MzEgOTY5IDU3NCA5NjlRNDE2IDk2OSAzNDUuNSA4NjUuNVEyNzUgNzYyIDI3NSA1NDJRMjc1IDMyOCAzNDQuNSAyMjAuNVE0MTQgMTEzIDU2MyAxMTNRNzI1IDExMyA3OTQuNSAyMTdRODY0IDMyMSA4NjQgNTQyWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjEuNzczNDM4IDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik0zMjIgNTY0TDMyMiAwTDE0MiAwTDE0MiA4MzBRMTQyIDg4NyAxNDAuNSA5NTBRMTM5IDEwMTMgMTM2IDEwODJMMzA2IDEwODJRMzA4IDEwMzYgMzA5LjUgOTk5UTMxMSA5NjIgMzEyIDkzNC41UTMxMyA5MDcgMzEzLjUgODg4LjVRMzE0IDg3MCAzMTQgODYxTDMxOCA4NjFRMzQ4IDk1OSAzODQgMTAxM1E0MTkgMTA2MyA0NjQgMTA4Mi41UTUwOSAxMTAyIDU3NSAxMTAyUTYxMiAxMTAyIDY0OCAxMDkyTDY0OCA5MjdRNjE0IDkzNyA1NTIgOTM3UTQ0MCA5MzcgMzgxIDg0MC41UTMyMiA3NDQgMzIyIDU2NFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcwLjY3MTg3NSA0My4yMzc1MDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNMzIxIDYyN0wzMjEgMEwxNDIgMEwxNDIgODUxUTE0MiA5NDYgMTQwLjUgMTAwMy41UTEzOSAxMDYxIDEzNiAxMDgyTDMwNiAxMDgyUTMwOCAxMDYwIDMxMCAxMDI4UTMxMiA5OTYgMzEzIDk2MS41UTMxNCA5MjcgMzE0IDg5N0wzMTcgODk3UTM3NSAxMDEyIDQ1MCAxMDU3UTUyNSAxMTAyIDYzMyAxMTAyUTc1NiAxMTAyIDgyNy41IDEwNTNRODk5IDEwMDQgOTI3IDg5N0w5MzAgODk3UTk4NiAxMDA2IDEwNjUuNSAxMDU0UTExNDUgMTEwMiAxMjU4IDExMDJRMTQyMiAxMTAyIDE0OTYuNSAxMDEzUTE1NzEgOTI0IDE1NzEgNzIxTDE1NzEgMEwxMzkzIDBMMTM5MyA2ODZRMTM5MyA4NDMgMTM1MCA5MDNRMTMwNyA5NjMgMTE5NSA5NjNRMTA3NyA5NjMgMTAxMS41IDg3NS41UTk0NiA3ODggOTQ2IDYyN0w5NDYgMEw3NjggMEw3NjggNjg2UTc2OCA4NDMgNzI1IDkwM1E2ODIgOTYzIDU3MCA5NjNRNDU1IDk2MyAzODggODc1UTMyMSA3ODcgMzIxIDYyN1oiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc2LjAwMDAwMCA0My4yMzc1MDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNNDE0IC0yMFEyNTEgLTIwIDE2OSA2NlE4NyAxNTIgODcgMzAyUTg3IDQ3MCAxOTcuNSA1NjBRMzA4IDY1MCA1NTQgNjU2TDc5NyA2NjBMNzk3IDcxOVE3OTcgODUxIDc0MSA5MDhRNjg1IDk2NSA1NjUgOTY1UTQ0NCA5NjUgMzg5IDkyNFEzMzQgODgzIDMyMyA3OTNMMTM1IDgxMFExODEgMTEwMiA1NjkgMTEwMlE3NzMgMTEwMiA4NzYgMTAwOC41UTk3OSA5MTUgOTc5IDczOEw5NzkgMjcyUTk3OSAxOTIgMTAwMCAxNTEuNVExMDIxIDExMSAxMDgwIDExMVExMTA4IDExMSAxMTM5IDExOEwxMTM5IDZRMTEwNSAtMiAxMDcwIC02UTEwMzUgLTEwIDEwMDAgLTEwUTkwMCAtMTAgODU0LjUgNDIuNVE4MDkgOTUgODAzIDIwN0w3OTcgMjA3UTcyOCA4MyA2MzYuNSAzMS41UTU0NSAtMjAgNDE0IC0yMFpNNzk3IDUzNEw2MDAgNTMwUTQ3NCA1MjkgNDA4IDUwNFEzNDIgNDgwIDMwNyA0MzBRMjcyIDM4MCAyNzIgMjk5UTI3MiAyMTEgMzE5LjUgMTYzUTM2NyAxMTUgNDU1IDExNVE1NTUgMTE1IDYzMSAxNjBRNzA4IDIwNSA3NTIuNSAyODMuNVE3OTcgMzYyIDc5NyA0NDVMNzk3IDUzNFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg5LjMyODEyNSA0My4yMzc1MDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNMzE4IDE0ODRMMzE4IDBMMTM4IDBMMTM4IDE0ODRMMzE4IDE0ODRaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5OC4yMjY1NjIgNDMuMjM3NTAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTMzOCA5MzZMMzM4IDBMMTY4IDBMMTY4IDE0MDlMMzkwIDE0MDlMMTE1MiAyMDFRMTE0MCAzOTggMTE0MCA0ODVMMTE0MCAxNDA5TDEzMTIgMTQwOUwxMzEyIDBMMTA4MiAwTDMyOCAxMjAwUTMzMCAxMTM0IDMzNCAxMDY4UTMzOCAxMDAyIDMzOCA5MzZaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDYuMjI2NTYyIDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxyZWN0IHg9IjIxMC4wMDAwMDAiIHk9IjguMDAwMDAwIiB3aWR0aD0iMTUyLjAwMDAwMCIgaGVpZ2h0PSI1OS40NzUwMDAiIHJ4PSIwIiBmaWxsPSIjZjdmOWZjIiBzdHJva2U9IiMzMzQxNTUiPjwvcmVjdD48cGF0aCBkPSJNMTM4MSA3MTlRMTM4MSA0OTYgMTI5NC41IDMzNVExMjA4IDE3NCAxMDUzLjUgODdRODk5IDAgNjk1IDBMMTY4IDBMMTY4IDE0MDlMNjM0IDE0MDlROTkyIDE0MDkgMTE4Ni41IDEyMjkuNVExMzgxIDEwNTAgMTM4MSA3MTlaTTExODkgNzE5UTExODkgOTgxIDEwNDUuNSAxMTE4LjVROTAyIDEyNTYgNjMwIDEyNTZMMzU5IDEyNTZMMzU5IDE1M0w2NzMgMTUzUTgzMCAxNTMgOTQ1LjUgMjIyUTEwNjEgMjkxIDExMjUgNDE4UTExODkgNTQ1IDExODkgNzE5WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjMwLjg2MzI4MSAzNC4zMDAwMDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNMzE3IDE0ODRMMzE3IDEzMTJMMTM3IDEzMTJMMTM3IDE0ODRMMzE3IDE0ODRaTTMxNyAxMDgyTDMxNyAwTDEzNyAwTDEzNyAxMDgyTDMxNyAxMDgyWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQyLjQxNzk2OSAzNC4zMDAwMDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNOTUwIDI5OVE5NTAgMTQ2IDgzNC41IDYzUTcxOSAtMjAgNTExIC0yMFEzMDkgLTIwIDE5OS41IDQ2LjVROTAgMTEzIDU3IDI1NEwyMTYgMjg1UTIzOSAxOTggMzExIDE1Ny41UTM4MyAxMTcgNTExIDExN1E2NDggMTE3IDcxMS41IDE1OVE3NzUgMjAxIDc3NSAyODVRNzc1IDM0OSA3MzEgMzg5UTY4NyA0MjkgNTg5IDQ1NVE0NzMgNDg2IDQwNC41IDUwNlEzMzYgNTI2IDI5OSA1NDAuNVEyNjIgNTU1IDI0MCA1NjhRMTc0IDYwNiAxMzcgNjYxUTEwMCA3MTYgMTAwIDc5NlExMDAgOTQ0IDIwNS41IDEwMjEuNVEzMTEgMTA5OSA1MTMgMTA5OVE2OTIgMTA5OSA3OTcuNSAxMDM2UTkwMyA5NzMgOTMxIDgzNEw3NjkgODE0UTc1NCA4ODYgNjg4LjUgOTI0LjVRNjIzIDk2MyA1MTMgOTYzUTM5MSA5NjMgMzMzIDkyNlEyNzUgODg5IDI3NSA4MTRRMjc1IDc1OSAzMDggNzIzLjVRMzQxIDY4OCA0MzQgNjY1UTU1OSA2MzUgNjcyIDU5OS41UTc4NSA1NjQgODM0IDUyOVE4OTEgNDg4IDkyMC41IDQzMi41UTk1MCAzNzcgOTUwIDI5OVoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0NS45NzI2NTYgMzQuMzAwMDAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTU1MyAtMjBRMzI2IC0yMCAyMDYuNSAxMjMuNVE4NyAyNjcgODcgNTQyUTg3IDgxNSAyMDcgOTU4LjVRMzI3IDExMDIgNTUxIDExMDJRNzE3IDExMDIgODI2LjUgMTAxNlE5MzYgOTMwIDk2NCA3NzlMNzc5IDc2NVE3NjUgODU1IDcwOCA5MDhRNjUxIDk2MSA1NDYgOTYxUTQwMyA5NjEgMzM5IDg2NlEyNzUgNzcxIDI3NSA1NDZRMjc1IDMzMCAzNDMgMjI2UTQxMSAxMjIgNTQ4IDEyMlE2NDQgMTIyIDcwOC41IDE3NFE3NzMgMjI2IDc4OCAzMzRMOTcwIDMyMlE5NTYgMjE4IDkwMC41IDE0MVE4NDUgNjQgNzU2LjUgMjJRNjY4IC0yMCA1NTMgLTIwWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjUzLjk3MjY1NiAzNC4zMDAwMDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNNTUzIC0yMFEzMjYgLTIwIDIwNi41IDEyMy41UTg3IDI2NyA4NyA1NDJRODcgODE1IDIwNyA5NTguNVEzMjcgMTEwMiA1NTEgMTEwMlE3MTcgMTEwMiA4MjYuNSAxMDE2UTkzNiA5MzAgOTY0IDc3OUw3NzkgNzY1UTc2NSA4NTUgNzA4IDkwOFE2NTEgOTYxIDU0NiA5NjFRNDAzIDk2MSAzMzkgODY2UTI3NSA3NzEgMjc1IDU0NlEyNzUgMzMwIDM0MyAyMjZRNDExIDEyMiA1NDggMTIyUTY0NCAxMjIgNzA4LjUgMTc0UTc3MyAyMjYgNzg4IDMzNEw5NzAgMzIyUTk1NiAyMTggOTAwLjUgMTQxUTg0NSA2NCA3NTYuNSAyMlE2NjggLTIwIDU1MyAtMjBaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjYuNDE3OTY5IDM0LjMwMDAwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik0xMDUzIDU0MlExMDUzIDI1OCA5MjggMTE5UTgwMyAtMjAgNTY1IC0yMFEzMjggLTIwIDIwNyAxMjQuNVE4NiAyNjkgODYgNTQyUTg2IDgyMiAyMDcuNSA5NjJRMzI5IDExMDIgNTcxIDExMDJRODE5IDExMDIgOTM2IDk2NS41UTEwNTMgODI5IDEwNTMgNTQyWk04NjQgNTQyUTg2NCA3NjYgNzk3LjUgODY3LjVRNzMxIDk2OSA1NzQgOTY5UTQxNiA5NjkgMzQ1LjUgODY1LjVRMjc1IDc2MiAyNzUgNTQyUTI3NSAzMjggMzQ0LjUgMjIwLjVRNDE0IDExMyA1NjMgMTEzUTcyNSAxMTMgNzk0LjUgMjE3UTg2NCAzMjEgODY0IDU0MloiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3NC40MTc5NjkgMzQuMzAwMDAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTEwNTMgNTQyUTEwNTMgMjU4IDkyOCAxMTlRODAzIC0yMCA1NjUgLTIwUTMyOCAtMjAgMjA3IDEyNC41UTg2IDI2OSA4NiA1NDJRODYgODIyIDIwNy41IDk2MlEzMjkgMTEwMiA1NzEgMTEwMlE4MTkgMTEwMiA5MzYgOTY1LjVRMTA1MyA4MjkgMTA1MyA1NDJaTTg2NCA1NDJRODY0IDc2NiA3OTcuNSA4NjcuNVE3MzEgOTY5IDU3NCA5NjlRNDE2IDk2OSAzNDUuNSA4NjUuNVEyNzUgNzYyIDI3NSA1NDJRMjc1IDMyOCAzNDQuNSAyMjAuNVE0MTQgMTEzIDU2MyAxMTNRNzI1IDExMyA3OTQuNSAyMTdRODY0IDMyMSA4NjQgNTQyWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgzLjMxNjQwNiAzNC4zMDAwMDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNMzIyIDU2NEwzMjIgMEwxNDIgMEwxNDIgODMwUTE0MiA4ODcgMTQwLjUgOTUwUTEzOSAxMDEzIDEzNiAxMDgyTDMwNiAxMDgyUTMwOCAxMDM2IDMwOS41IDk5OVEzMTEgOTYyIDMxMiA5MzQuNVEzMTMgOTA3IDMxMy41IDg4OC41UTMxNCA4NzAgMzE0IDg2MUwzMTggODYxUTM0OCA5NTkgMzg0IDEwMTNRNDE5IDEwNjMgNDY0IDEwODIuNVE1MDkgMTEwMiA1NzUgMTEwMlE2MTIgMTEwMiA2NDggMTA5Mkw2NDggOTI3UTYxNCA5MzcgNTUyIDkzN1E0NDAgOTM3IDM4MSA4NDAuNVEzMjIgNzQ0IDMyMiA1NjRaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOTIuMjE0ODQ0IDM0LjMwMDAwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik04MzUgMFE4MzMgMTEgODMwLjUgNDEuNVE4MjggNzIgODI2LjUgMTA5UTgyNSAxNDYgODI1IDE3NEw4MjEgMTc0UTc3MSA3MCA2ODguNSAyNVE2MDYgLTIwIDQ4NCAtMjBRMjc5IC0yMCAxODIuNSAxMThRODYgMjU2IDg2IDUzNlE4NiA4MTkgMTg1LjUgOTYwLjVRMjg1IDExMDIgNDg0IDExMDJRNjA3IDExMDIgNjg5IDEwNTdRNzcxIDEwMTIgODIxIDkxNEw4MjMgOTE0TDgyMSAxMDM1TDgyMSAxNDg0TDEwMDEgMTQ4NEwxMDAxIDIyM1ExMDAxIDEzOCAxMDAyLjUgODIuNVExMDA0IDI3IDEwMDcgMEw4MzUgMFpNMjc1IDU0MlEyNzUgMzE1IDMzNSAyMTdRMzk1IDExOSA1MzAgMTE5UTY4MyAxMTkgNzUyIDIyNVE4MjEgMzMxIDgyMSA1NTRRODIxIDc2OSA3NTIgODY5UTY4MyA5NjkgNTMyIDk2OVEzOTYgOTY5IDMzNS41IDg2OC41UTI3NSA3NjggMjc1IDU0MloiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI5Ny41NDI5NjkgMzQuMzAwMDAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTMxNyAxNDg0TDMxNyAxMzEyTDEzNyAxMzEyTDEzNyAxNDg0TDMxNyAxNDg0Wk0zMTcgMTA4MkwzMTcgMEwxMzcgMEwxMzcgMTA4MkwzMTcgMTA4MloiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwNi40NDE0MDYgMzQuMzAwMDAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTMyMiA2MjdMMzIyIDBMMTQyIDBMMTQyIDg1MVExNDIgOTQ2IDE0MC41IDEwMDMuNVExMzkgMTA2MSAxMzYgMTA4MkwzMDYgMTA4MlEzMDggMTA2MyAzMDkuNSAxMDM0UTMxMSAxMDA1IDMxMiA5NzBRMzEzIDkzNSAzMTQgODk3TDMxNyA4OTdRMzc5IDEwMDkgNDYwLjUgMTA1NS41UTU0MiAxMTAyIDY2MyAxMTAyUTg0MSAxMTAyIDkyMy41IDEwMTFRMTAwNiA5MjAgMTAwNiA3MjFMMTAwNiAwTDgyNSAwTDgyNSA2ODZRODI1IDg0MSA3NzUgOTAyUTcyNSA5NjMgNjAyIDk2M1E0NzIgOTYzIDM5NyA4NzRRMzIyIDc4NSAzMjIgNjI3WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzA5Ljk5NjA5NCAzNC4zMDAwMDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNNDE0IC0yMFEyNTEgLTIwIDE2OSA2NlE4NyAxNTIgODcgMzAyUTg3IDQ3MCAxOTcuNSA1NjBRMzA4IDY1MCA1NTQgNjU2TDc5NyA2NjBMNzk3IDcxOVE3OTcgODUxIDc0MSA5MDhRNjg1IDk2NSA1NjUgOTY1UTQ0NCA5NjUgMzg5IDkyNFEzMzQgODgzIDMyMyA3OTNMMTM1IDgxMFExODEgMTEwMiA1NjkgMTEwMlE3NzMgMTEwMiA4NzYgMTAwOC41UTk3OSA5MTUgOTc5IDczOEw5NzkgMjcyUTk3OSAxOTIgMTAwMCAxNTEuNVExMDIxIDExMSAxMDgwIDExMVExMTA4IDExMSAxMTM5IDExOEwxMTM5IDZRMTEwNSAtMiAxMDcwIC02UTEwMzUgLTEwIDEwMDAgLTEwUTkwMCAtMTAgODU0LjUgNDIuNVE4MDkgOTUgODAzIDIwN0w3OTcgMjA3UTcyOCA4MyA2MzYuNSAzMS41UTU0NSAtMjAgNDE0IC0yMFpNNzk3IDUzNEw2MDAgNTMwUTQ3NCA1MjkgNDA4IDUwNFEzNDIgNDgwIDMwNyA0MzBRMjcyIDM4MCAyNzIgMjk5UTI3MiAyMTEgMzE5LjUgMTYzUTM2NyAxMTUgNDU1IDExNVE1NTUgMTE1IDYzMSAxNjBRNzA4IDIwNSA3NTIuNSAyODMuNVE3OTcgMzYyIDc5NyA0NDVMNzk3IDUzNFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMxOC44OTQ1MzEgMzQuMzAwMDAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTU1NCA4UTQ2NiAtMTYgMzcyIC0xNlEyNjQgLTE2IDIxMCA0NS41UTE1NiAxMDcgMTU2IDIyOUwxNTYgOTUxTDMxIDk1MUwzMSAxMDgyTDE2MyAxMDgyTDIxNiAxMzI0TDMzNiAxMzI0TDMzNiAxMDgyTDUzNiAxMDgyTDUzNiA5NTFMMzM2IDk1MUwzMzYgMjY4UTMzNiAxOTAgMzYxLjUgMTU4LjVRMzg3IDEyNyA0NTAgMTI3UTQ4NCAxMjcgNTU0IDE0MUw1NTQgOFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyNy43OTI5NjkgMzQuMzAwMDAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTI3NiA1MDNRMjc2IDMxNyAzNTMgMjE2UTQzMCAxMTUgNTc4IDExNVE2OTUgMTE1IDc2NS41IDE2MlE4MzYgMjA5IDg2MSAyODFMMTAxOSAyMzZROTIyIC0yMCA1NzggLTIwUTMzOCAtMjAgMjEyLjUgMTIzUTg3IDI2NiA4NyA1NDhRODcgODE2IDIxMi41IDk1OVEzMzggMTEwMiA1NzEgMTEwMlE4MTAgMTEwMiA5MjkgOTU4UTEwNDggODE0IDEwNDggNTI3TDEwNDggNTAzTDI3NiA1MDNaTTg2MiA2NDFRODQ3IDgxMiA3NzUgODkwLjVRNzAzIDk2OSA1NjggOTY5UTQzNyA5NjkgMzYwLjUgODgxLjVRMjg0IDc5NCAyNzggNjQxTDg2MiA2NDFaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMzIuMjM4MjgxIDM0LjMwMDAwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik0zMzggOTM2TDMzOCAwTDE2OCAwTDE2OCAxNDA5TDM5MCAxNDA5TDExNTIgMjAxUTExNDAgMzk4IDExNDAgNDg1TDExNDAgMTQwOUwxMzEyIDE0MDlMMTMxMiAwTDEwODIgMEwzMjggMTIwMFEzMzAgMTEzNCAzMzQgMTA2OFEzMzggMTAwMiAzMzggOTM2WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjcwLjAwMDAwMCA1Mi4xNzUwMDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNMzgyIDIxOUwzODIgMEwxODcgMEwxODcgMjE5TDM4MiAyMTlaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODEuNTU0Njg4IDUyLjE3NTAwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik01MTAgNDQ0TDIxNyAwTDIzIDBMNDA4IDU1Nkw0MSAxMDgyTDI0MCAxMDgyTDUxMCA2NjFMNzc4IDEwODJMOTc5IDEwODJMNjEyIDU1OEwxMDAyIDBMODAxIDBMNTEwIDQ0NFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4Ni4wMDAwMDAgNTIuMTc1MDAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTE5MSAtNDI1UTExOSAtNDI1IDY3IC00MTRMNjcgLTI3OVExMDUgLTI4NSAxNTEgLTI4NVEyMzUgLTI4NSAzMDYuNSAtMjIyLjVRMzc4IC0xNjAgNDM0IDVMNSAxMDgyTDE5NyAxMDgyTDQyNSA0ODRRNDUwIDQyMCA0NzguNSAzMzlRNTA3IDI1OCA1MjMgMTk2UTU0OCAyNjcgNTczLjUgMzM3UTU5OSA0MDcgNjIzIDQ3N0w4MzAgMTA4MkwxMDIwIDEwODJMNjA0IDBRNTcwIC04NiA1MzkgLTE1MC41UTUwOCAtMjE1IDQ3OSAtMjU3UTQyMSAtMzQyIDM1MC41IC0zODMuNVEyODAgLTQyNSAxOTEgLTQyNVoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI5NC4wMDAwMDAgNTIuMTc1MDAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHJlY3QgeD0iNDEyLjAwMDAwMCIgeT0iMTYuODAwMDAwIiB3aWR0aD0iMTUyLjAwMDAwMCIgaGVpZ2h0PSI0MS44NzUwMDAiIHJ4PSIwIiBmaWxsPSIjZjdmOWZjIiBzdHJva2U9IiMzMzQxNTUiPjwvcmVjdD48cGF0aCBkPSJNMzM4IDk0MEwzMzggMEwxNjggMEwxNjggMTQwOUw0MTkgMTQwOUw3OTQgNDMyUTgxNCAzNzMgODMyLjUgMzA1LjVRODUxIDIzOCA4NTcgMjA4UTg2MyAyMzUgODc3IDI4Mi41UTg5MSAzMzAgOTA1IDM3NFE5MTkgNDE4IDkyNSA0MzJMMTI5MyAxNDA5TDE1MzggMTQwOUwxNTM4IDBMMTM2NiAwTDEzNjYgOTQwUTEzNjYgMTAxOCAxMzY4LjUgMTA5M1ExMzcxIDExNjggMTM3NSAxMjQwUTEzNTAgMTE1MSAxMzI4LjUgMTA4MC41UTEzMDcgMTAxMCAxMjg3IDk2MEw5MjMgMEw3ODkgMEw0MjAgOTYwTDMzMSAxMjQwUTMzMyAxMTY1IDMzNS41IDEwOTBRMzM4IDEwMTUgMzM4IDk0MFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQzNS4wODU5MzggNDMuMjM3NTAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTQxNCAtMjBRMjUxIC0yMCAxNjkgNjZRODcgMTUyIDg3IDMwMlE4NyA0NzAgMTk3LjUgNTYwUTMwOCA2NTAgNTU0IDY1Nkw3OTcgNjYwTDc5NyA3MTlRNzk3IDg1MSA3NDEgOTA4UTY4NSA5NjUgNTY1IDk2NVE0NDQgOTY1IDM4OSA5MjRRMzM0IDg4MyAzMjMgNzkzTDEzNSA4MTBRMTgxIDExMDIgNTY5IDExMDJRNzczIDExMDIgODc2IDEwMDguNVE5NzkgOTE1IDk3OSA3MzhMOTc5IDI3MlE5NzkgMTkyIDEwMDAgMTUxLjVRMTAyMSAxMTEgMTA4MCAxMTFRMTEwOCAxMTEgMTEzOSAxMThMMTEzOSA2UTExMDUgLTIgMTA3MCAtNlExMDM1IC0xMCAxMDAwIC0xMFE5MDAgLTEwIDg1NC41IDQyLjVRODA5IDk1IDgwMyAyMDdMNzk3IDIwN1E3MjggODMgNjM2LjUgMzEuNVE1NDUgLTIwIDQxNCAtMjBaTTc5NyA1MzRMNjAwIDUzMFE0NzQgNTI5IDQwOCA1MDRRMzQyIDQ4MCAzMDcgNDMwUTI3MiAzODAgMjcyIDI5OVEyNzIgMjExIDMxOS41IDE2M1EzNjcgMTE1IDQ1NSAxMTVRNTU1IDExNSA2MzEgMTYwUTcwOCAyMDUgNzUyLjUgMjgzLjVRNzk3IDM2MiA3OTcgNDQ1TDc5NyA1MzRaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NDguNDE0MDYyIDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik01NTQgOFE0NjYgLTE2IDM3MiAtMTZRMjY0IC0xNiAyMTAgNDUuNVExNTYgMTA3IDE1NiAyMjlMMTU2IDk1MUwzMSA5NTFMMzEgMTA4MkwxNjMgMTA4MkwyMTYgMTMyNEwzMzYgMTMyNEwzMzYgMTA4Mkw1MzYgMTA4Mkw1MzYgOTUxTDMzNiA5NTFMMzM2IDI2OFEzMzYgMTkwIDM2MS41IDE1OC41UTM4NyAxMjcgNDUwIDEyN1E0ODQgMTI3IDU1NCAxNDFMNTU0IDhaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NTcuMzEyNTAwIDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik01NTMgLTIwUTMyNiAtMjAgMjA2LjUgMTIzLjVRODcgMjY3IDg3IDU0MlE4NyA4MTUgMjA3IDk1OC41UTMyNyAxMTAyIDU1MSAxMTAyUTcxNyAxMTAyIDgyNi41IDEwMTZROTM2IDkzMCA5NjQgNzc5TDc3OSA3NjVRNzY1IDg1NSA3MDggOTA4UTY1MSA5NjEgNTQ2IDk2MVE0MDMgOTYxIDMzOSA4NjZRMjc1IDc3MSAyNzUgNTQ2UTI3NSAzMzAgMzQzIDIyNlE0MTEgMTIyIDU0OCAxMjJRNjQ0IDEyMiA3MDguNSAxNzRRNzczIDIyNiA3ODggMzM0TDk3MCAzMjJROTU2IDIxOCA5MDAuNSAxNDFRODQ1IDY0IDc1Ni41IDIyUTY2OCAtMjAgNTUzIC0yMFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ2MS43NTc4MTIgNDMuMjM3NTAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTQxNCAtMjBRMjUxIC0yMCAxNjkgNjZRODcgMTUyIDg3IDMwMlE4NyA0NzAgMTk3LjUgNTYwUTMwOCA2NTAgNTU0IDY1Nkw3OTcgNjYwTDc5NyA3MTlRNzk3IDg1MSA3NDEgOTA4UTY4NSA5NjUgNTY1IDk2NVE0NDQgOTY1IDM4OSA5MjRRMzM0IDg4MyAzMjMgNzkzTDEzNSA4MTBRMTgxIDExMDIgNTY5IDExMDJRNzczIDExMDIgODc2IDEwMDguNVE5NzkgOTE1IDk3OSA3MzhMOTc5IDI3MlE5NzkgMTkyIDEwMDAgMTUxLjVRMTAyMSAxMTEgMTA4MCAxMTFRMTEwOCAxMTEgMTEzOSAxMThMMTEzOSA2UTExMDUgLTIgMTA3MCAtNlExMDM1IC0xMCAxMDAwIC0xMFE5MDAgLTEwIDg1NC41IDQyLjVRODA5IDk1IDgwMyAyMDdMNzk3IDIwN1E3MjggODMgNjM2LjUgMzEuNVE1NDUgLTIwIDQxNCAtMjBaTTc5NyA1MzRMNjAwIDUzMFE0NzQgNTI5IDQwOCA1MDRRMzQyIDQ4MCAzMDcgNDMwUTI3MiAzODAgMjcyIDI5OVEyNzIgMjExIDMxOS41IDE2M1EzNjcgMTE1IDQ1NSAxMTVRNTU1IDExNSA2MzEgMTYwUTcwOCAyMDUgNzUyLjUgMjgzLjVRNzk3IDM2MiA3OTcgNDQ1TDc5NyA1MzRaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NjkuNzU3ODEyIDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik0xMDUzIDU0NlExMDUzIDI2MyA5NTMuNSAxMjEuNVE4NTQgLTIwIDY1NSAtMjBRNDA1IC0yMCAzMTkgMTY4TDMxNCAxNjhRMzE4IDE2MSAzMTggLTJMMzE4IC00MjVMMTM4IC00MjVMMTM4IDg2MVExMzggOTQ0IDEzNi41IDk5OS41UTEzNSAxMDU1IDEzMiAxMDgyTDMwNiAxMDgyUTMwNyAxMDc4IDMwOS41IDEwNDNRMzEyIDEwMDggMzE0IDk2Ny41UTMxNiA5MjcgMzE2IDkwOEwzMjAgOTA4UTM2OCAxMDA4IDQ0NyAxMDU0LjVRNTI2IDExMDEgNjU1IDExMDFRODU1IDExMDEgOTU0IDk2N1ExMDUzIDgzMyAxMDUzIDU0NlpNODY0IDU0MlE4NjQgNzY4IDgwMyA4NjVRNzQyIDk2MiA2MDkgOTYyUTQ2MSA5NjIgMzg5LjUgODU5LjVRMzE4IDc1NyAzMTggNTI4UTMxOCAzMTUgMzg2IDIxNFE0NTQgMTEzIDYwNyAxMTNRNzQxIDExMyA4MDIuNSAyMTEuNVE4NjQgMzEwIDg2NCA1NDJaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NzguNjU2MjUwIDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik01NTQgOFE0NjYgLTE2IDM3MiAtMTZRMjY0IC0xNiAyMTAgNDUuNVExNTYgMTA3IDE1NiAyMjlMMTU2IDk1MUwzMSA5NTFMMzEgMTA4MkwxNjMgMTA4MkwyMTYgMTMyNEwzMzYgMTMyNEwzMzYgMTA4Mkw1MzYgMTA4Mkw1MzYgOTUxTDMzNiA5NTFMMzM2IDI2OFEzMzYgMTkwIDM2MS41IDE1OC41UTM4NyAxMjcgNDUwIDEyN1E0ODQgMTI3IDU1NCAxNDFMNTU0IDhaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OTIuMDAwMDAwIDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik0yNzYgNTAzUTI3NiAzMTcgMzUzIDIxNlE0MzAgMTE1IDU3OCAxMTVRNjk1IDExNSA3NjUuNSAxNjJRODM2IDIwOSA4NjEgMjgxTDEwMTkgMjM2UTkyMiAtMjAgNTc4IC0yMFEzMzggLTIwIDIxMi41IDEyM1E4NyAyNjYgODcgNTQ4UTg3IDgxNiAyMTIuNSA5NTlRMzM4IDExMDIgNTcxIDExMDJRODEwIDExMDIgOTI5IDk1OFExMDQ4IDgxNCAxMDQ4IDUyN0wxMDQ4IDUwM0wyNzYgNTAzWk04NjIgNjQxUTg0NyA4MTIgNzc1IDg5MC41UTcwMyA5NjkgNTY4IDk2OVE0MzcgOTY5IDM2MC41IDg4MS41UTI4NCA3OTQgMjc4IDY0MUw4NjIgNjQxWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDk2LjQ0NTMxMiA0My4yMzc1MDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNNTEwIDQ0NEwyMTcgMEwyMyAwTDQwOCA1NTZMNDEgMTA4MkwyNDAgMTA4Mkw1MTAgNjYxTDc3OCAxMDgyTDk3OSAxMDgyTDYxMiA1NThMMTAwMiAwTDgwMSAwTDUxMCA0NDRaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MDUuMzQzNzUwIDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik01NTQgOFE0NjYgLTE2IDM3MiAtMTZRMjY0IC0xNiAyMTAgNDUuNVExNTYgMTA3IDE1NiAyMjlMMTU2IDk1MUwzMSA5NTFMMzEgMTA4MkwxNjMgMTA4MkwyMTYgMTMyNEwzMzYgMTMyNEwzMzYgMTA4Mkw1MzYgMTA4Mkw1MzYgOTUxTDMzNiA5NTFMMzM2IDI2OFEzMzYgMTkwIDM2MS41IDE1OC41UTM4NyAxMjcgNDUwIDEyN1E0ODQgMTI3IDU1NCAxNDFMNTU0IDhaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MTMuMzQzNzUwIDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik04MjIgMTg1UTc2MCA3MyA2NzguNSAyNi41UTU5NyAtMjAgNDc2IC0yMFEyOTggLTIwIDIxNS41IDY4LjVRMTMzIDE1NyAxMzMgMzYxTDEzMyAxMDgyTDMxNCAxMDgyTDMxNCAzOTZRMzE0IDIzNCAzNjQuNSAxNzYuNVE0MTUgMTE5IDUzNyAxMTlRNjY3IDExOSA3NDIgMjA4UTgxNyAyOTcgODE3IDQ1NUw4MTcgMTA4Mkw5OTcgMTA4Mkw5OTcgMjMxUTk5NyAxMzcgOTk4LjUgNzlRMTAwMCAyMSAxMDAzIDBMODMzIDBRODMyIDUgODI5LjUgNDdRODI3IDg5IDgyNSAxODVMODIyIDE4NVoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUxNy43ODkwNjIgNDMuMjM3NTAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTMyMiA1NjRMMzIyIDBMMTQyIDBMMTQyIDgzMFExNDIgODg3IDE0MC41IDk1MFExMzkgMTAxMyAxMzYgMTA4MkwzMDYgMTA4MlEzMDggMTAzNiAzMDkuNSA5OTlRMzExIDk2MiAzMTIgOTM0LjVRMzEzIDkwNyAzMTMuNSA4ODguNVEzMTQgODcwIDMxNCA4NjFMMzE4IDg2MVEzNDggOTU5IDM4NCAxMDEzUTQxOSAxMDYzIDQ2NCAxMDgyLjVRNTA5IDExMDIgNTc1IDExMDJRNjEyIDExMDIgNjQ4IDEwOTJMNjQ4IDkyN1E2MTQgOTM3IDU1MiA5MzdRNDQwIDkzNyAzODEgODQwLjVRMzIyIDc0NCAzMjIgNTY0WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTI2LjY4NzUwMCA0My4yMzc1MDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNMjc2IDUwM1EyNzYgMzE3IDM1MyAyMTZRNDMwIDExNSA1NzggMTE1UTY5NSAxMTUgNzY1LjUgMTYyUTgzNiAyMDkgODYxIDI4MUwxMDE5IDIzNlE5MjIgLTIwIDU3OCAtMjBRMzM4IC0yMCAyMTIuNSAxMjNRODcgMjY2IDg3IDU0OFE4NyA4MTYgMjEyLjUgOTU5UTMzOCAxMTAyIDU3MSAxMTAyUTgxMCAxMTAyIDkyOSA5NThRMTA0OCA4MTQgMTA0OCA1MjdMMTA0OCA1MDNMMjc2IDUwM1pNODYyIDY0MVE4NDcgODEyIDc3NSA4OTAuNVE3MDMgOTY5IDU2OCA5NjlRNDM3IDk2OSAzNjAuNSA4ODEuNVEyODQgNzk0IDI3OCA2NDFMODYyIDY0MVoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUzMi4wMTU2MjUgNDMuMjM3NTAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHJlY3QgeD0iNjE0LjAwMDAwMCIgeT0iMTYuODAwMDAwIiB3aWR0aD0iMTUyLjAwMDAwMCIgaGVpZ2h0PSI0MS44NzUwMDAiIHJ4PSIwIiBmaWxsPSIjZjdmOWZjIiBzdHJva2U9IiMzMzQxNTUiPjwvcmVjdD48cGF0aCBkPSJNMTI3MiAzODlRMTI3MiAxOTQgMTExOS41IDg3UTk2NyAtMjAgNjkwIC0yMFExNzUgLTIwIDkzIDMzOEwyNzggMzc1UTMxMCAyNDggNDE0IDE4OC41UTUxOCAxMjkgNjk3IDEyOVE4ODIgMTI5IDk4Mi41IDE5Mi41UTEwODMgMjU2IDEwODMgMzc5UTEwODMgNDQ4IDEwNTEuNSA0OTFRMTAyMCA1MzQgOTYzIDU2MlE5MDYgNTkwIDgyNyA2MDlRNzQ4IDYyOCA2NTIgNjUwUTU0MSA2NzUgNDY2LjUgNjk5UTM5MiA3MjMgMzQ0IDc0OS41UTI5NiA3NzYgMjYyIDgwNlEyMTIgODUyIDE4NS41IDkxM1ExNTkgOTc0IDE1OSAxMDUzUTE1OSAxMjM0IDI5Ny41IDEzMzJRNDM2IDE0MzAgNjk0IDE0MzBROTM0IDE0MzAgMTA2MSAxMzU2LjVRMTE4OCAxMjgzIDEyMzkgMTEwNkwxMDUxIDEwNzNRMTAyMCAxMTg1IDkzMyAxMjM1LjVRODQ2IDEyODYgNjkyIDEyODZRNTIzIDEyODYgNDM0IDEyMzBRMzQ1IDExNzQgMzQ1IDEwNjNRMzQ1IDk5OCAzNzkuNSA5NTUuNVE0MTQgOTEzIDQ3OSA4ODRRNTQwIDg1NSA3MzggODExUTgxOSA3OTIgODk4IDc3MS41UTk3NyA3NTEgMTA0NyA3MjBRMTA4OCA3MDMgMTEyNS41IDY3OC41UTExNjMgNjU0IDExOTEgNjIyUTEyMjkgNTgwIDEyNTAuNSA1MjNRMTI3MiA0NjYgMTI3MiAzODlaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NDIuODU1NDY5IDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik0zMTcgODk3UTM3NSAxMDAzIDQ1Ni41IDEwNTIuNVE1MzggMTEwMiA2NjMgMTEwMlE4MzkgMTEwMiA5MjIuNSAxMDEwLjVRMTAwNiA5MTkgMTAwNiA3MjFMMTAwNiAwTDgyNSAwTDgyNSA2ODZRODI1IDgzMyA3NzMuNSA4OThRNzIyIDk2MyA2MDIgOTYzUTQ3NSA5NjMgMzk4LjUgODc1UTMyMiA3ODcgMzIyIDYzOEwzMjIgMEwxNDIgMEwxNDIgMTQ4NEwzMjIgMTQ4NEwzMjIgMTA5OFEzMjIgMTA1OCAzMjAgMTAxMy41UTMxOCA5NjkgMzE2LjUgOTM2LjVRMzE1IDkwNCAzMTQgODk3TDMxNyA4OTdaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NTMuNTI3MzQ0IDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik00MTQgLTIwUTI1MSAtMjAgMTY5IDY2UTg3IDE1MiA4NyAzMDJRODcgNDcwIDE5Ny41IDU2MFEzMDggNjUwIDU1NCA2NTZMNzk3IDY2MEw3OTcgNzE5UTc5NyA4NTEgNzQxIDkwOFE2ODUgOTY1IDU2NSA5NjVRNDQ0IDk2NSAzODkgOTI0UTMzNCA4ODMgMzIzIDc5M0wxMzUgODEwUTE4MSAxMTAyIDU2OSAxMTAyUTc3MyAxMTAyIDg3NiAxMDA4LjVROTc5IDkxNSA5NzkgNzM4TDk3OSAyNzJROTc5IDE5MiAxMDAwIDE1MS41UTEwMjEgMTExIDEwODAgMTExUTExMDggMTExIDExMzkgMTE4TDExMzkgNlExMTA1IC0yIDEwNzAgLTZRMTAzNSAtMTAgMTAwMCAtMTBROTAwIC0xMCA4NTQuNSA0Mi41UTgwOSA5NSA4MDMgMjA3TDc5NyAyMDdRNzI4IDgzIDYzNi41IDMxLjVRNTQ1IC0yMCA0MTQgLTIwWk03OTcgNTM0TDYwMCA1MzBRNDc0IDUyOSA0MDggNTA0UTM0MiA0ODAgMzA3IDQzMFEyNzIgMzgwIDI3MiAyOTlRMjcyIDIxMSAzMTkuNSAxNjNRMzY3IDExNSA0NTUgMTE1UTU1NSAxMTUgNjMxIDE2MFE3MDggMjA1IDc1Mi41IDI4My41UTc5NyAzNjIgNzk3IDQ0NUw3OTcgNTM0WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjYyLjQyNTc4MSA0My4yMzc1MDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNODM1IDBRODMzIDExIDgzMC41IDQxLjVRODI4IDcyIDgyNi41IDEwOVE4MjUgMTQ2IDgyNSAxNzRMODIxIDE3NFE3NzEgNzAgNjg4LjUgMjVRNjA2IC0yMCA0ODQgLTIwUTI3OSAtMjAgMTgyLjUgMTE4UTg2IDI1NiA4NiA1MzZRODYgODE5IDE4NS41IDk2MC41UTI4NSAxMTAyIDQ4NCAxMTAyUTYwNyAxMTAyIDY4OSAxMDU3UTc3MSAxMDEyIDgyMSA5MTRMODIzIDkxNEw4MjEgMTAzNUw4MjEgMTQ4NEwxMDAxIDE0ODRMMTAwMSAyMjNRMTAwMSAxMzggMTAwMi41IDgyLjVRMTAwNCAyNyAxMDA3IDBMODM1IDBaTTI3NSA1NDJRMjc1IDMxNSAzMzUgMjE3UTM5NSAxMTkgNTMwIDExOVE2ODMgMTE5IDc1MiAyMjVRODIxIDMzMSA4MjEgNTU0UTgyMSA3NjkgNzUyIDg2OVE2ODMgOTY5IDUzMiA5NjlRMzk2IDk2OSAzMzUuNSA4NjguNVEyNzUgNzY4IDI3NSA1NDJaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NzEuMzI0MjE5IDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik0yNzYgNTAzUTI3NiAzMTcgMzUzIDIxNlE0MzAgMTE1IDU3OCAxMTVRNjk1IDExNSA3NjUuNSAxNjJRODM2IDIwOSA4NjEgMjgxTDEwMTkgMjM2UTkyMiAtMjAgNTc4IC0yMFEzMzggLTIwIDIxMi41IDEyM1E4NyAyNjYgODcgNTQ4UTg3IDgxNiAyMTIuNSA5NTlRMzM4IDExMDIgNTcxIDExMDJRODEwIDExMDIgOTI5IDk1OFExMDQ4IDgxNCAxMDQ4IDUyN0wxMDQ4IDUwM0wyNzYgNTAzWk04NjIgNjQxUTg0NyA4MTIgNzc1IDg5MC41UTcwMyA5NjkgNTY4IDk2OVE0MzcgOTY5IDM2MC41IDg4MS41UTI4NCA3OTQgMjc4IDY0MUw4NjIgNjQxWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjgwLjIyMjY1NiA0My4yMzc1MDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNODM1IDBRODMzIDExIDgzMC41IDQxLjVRODI4IDcyIDgyNi41IDEwOVE4MjUgMTQ2IDgyNSAxNzRMODIxIDE3NFE3NzEgNzAgNjg4LjUgMjVRNjA2IC0yMCA0ODQgLTIwUTI3OSAtMjAgMTgyLjUgMTE4UTg2IDI1NiA4NiA1MzZRODYgODE5IDE4NS41IDk2MC41UTI4NSAxMTAyIDQ4NCAxMTAyUTYwNyAxMTAyIDY4OSAxMDU3UTc3MSAxMDEyIDgyMSA5MTRMODIzIDkxNEw4MjEgMTAzNUw4MjEgMTQ4NEwxMDAxIDE0ODRMMTAwMSAyMjNRMTAwMSAxMzggMTAwMi41IDgyLjVRMTAwNCAyNyAxMDA3IDBMODM1IDBaTTI3NSA1NDJRMjc1IDMxNSAzMzUgMjE3UTM5NSAxMTkgNTMwIDExOVE2ODMgMTE5IDc1MiAyMjVRODIxIDMzMSA4MjEgNTU0UTgyMSA3NjkgNzUyIDg2OVE2ODMgOTY5IDUzMiA5NjlRMzk2IDk2OSAzMzUuNSA4NjguNVEyNzUgNzY4IDI3NSA1NDJaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2ODkuMTIxMDk0IDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik01NTMgLTIwUTMyNiAtMjAgMjA2LjUgMTIzLjVRODcgMjY3IDg3IDU0MlE4NyA4MTUgMjA3IDk1OC41UTMyNyAxMTAyIDU1MSAxMTAyUTcxNyAxMTAyIDgyNi41IDEwMTZROTM2IDkzMCA5NjQgNzc5TDc3OSA3NjVRNzY1IDg1NSA3MDggOTA4UTY1MSA5NjEgNTQ2IDk2MVE0MDMgOTYxIDMzOSA4NjZRMjc1IDc3MSAyNzUgNTQ2UTI3NSAzMzAgMzQzIDIyNlE0MTEgMTIyIDU0OCAxMjJRNjQ0IDEyMiA3MDguNSAxNzRRNzczIDIyNiA3ODggMzM0TDk3MCAzMjJROTU2IDIxOCA5MDAuNSAxNDFRODQ1IDY0IDc1Ni41IDIyUTY2OCAtMjAgNTUzIC0yMFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcwMi40NjQ4NDQgNDMuMjM3NTAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTEwNTMgNTQyUTEwNTMgMjU4IDkyOCAxMTlRODAzIC0yMCA1NjUgLTIwUTMyOCAtMjAgMjA3IDEyNC41UTg2IDI2OSA4NiA1NDJRODYgODIyIDIwNy41IDk2MlEzMjkgMTEwMiA1NzEgMTEwMlE4MTkgMTEwMiA5MzYgOTY1LjVRMTA1MyA4MjkgMTA1MyA1NDJaTTg2NCA1NDJRODY0IDc2NiA3OTcuNSA4NjcuNVE3MzEgOTY5IDU3NCA5NjlRNDE2IDk2OSAzNDUuNSA4NjUuNVEyNzUgNzYyIDI3NSA1NDJRMjc1IDMyOCAzNDQuNSAyMjAuNVE0MTQgMTEzIDU2MyAxMTNRNzI1IDExMyA3OTQuNSAyMTdRODY0IDMyMSA4NjQgNTQyWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzEwLjQ2NDg0NCA0My4yMzc1MDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48cGF0aCBkPSJNMzE4IDE0ODRMMzE4IDBMMTM4IDBMMTM4IDE0ODRMMzE4IDE0ODRaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MTkuMzYzMjgxIDQzLjIzNzUwMCkgc2NhbGUoMC4wMDc4MTI1MDAgLTAuMDA3ODEyNTAwKSIgZmlsbD0iIzE3MjAzMyI+PC9wYXRoPjxwYXRoIGQ9Ik0xMDUzIDU0MlExMDUzIDI1OCA5MjggMTE5UTgwMyAtMjAgNTY1IC0yMFEzMjggLTIwIDIwNyAxMjQuNVE4NiAyNjkgODYgNTQyUTg2IDgyMiAyMDcuNSA5NjJRMzI5IDExMDIgNTcxIDExMDJRODE5IDExMDIgOTM2IDk2NS41UTEwNTMgODI5IDEwNTMgNTQyWk04NjQgNTQyUTg2NCA3NjYgNzk3LjUgODY3LjVRNzMxIDk2OSA1NzQgOTY5UTQxNiA5NjkgMzQ1LjUgODY1LjVRMjc1IDc2MiAyNzUgNTQyUTI3NSAzMjggMzQ0LjUgMjIwLjVRNDE0IDExMyA1NjMgMTEzUTcyNSAxMTMgNzk0LjUgMjE3UTg2NCAzMjEgODY0IDU0MloiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcyMi45MTc5NjkgNDMuMjM3NTAwKSBzY2FsZSgwLjAwNzgxMjUwMCAtMC4wMDc4MTI1MDApIiBmaWxsPSIjMTcyMDMzIj48L3BhdGg+PHBhdGggZD0iTTMyMiA1NjRMMzIyIDBMMTQyIDBMMTQyIDgzMFExNDIgODg3IDE0MC41IDk1MFExMzkgMTAxMyAxMzYgMTA4MkwzMDYgMTA4MlEzMDggMTAzNiAzMDkuNSA5OTlRMzExIDk2MiAzMTIgOTM0LjVRMzEzIDkwNyAzMTMuNSA4ODguNVEzMTQgODcwIDMxNCA4NjFMMzE4IDg2MVEzNDggOTU5IDM4NCAxMDEzUTQxOSAxMDYzIDQ2NCAxMDgyLjVRNTA5IDExMDIgNTc1IDExMDJRNjEyIDExMDIgNjQ4IDEwOTJMNjQ4IDkyN1E2MTQgOTM3IDU1MiA5MzdRNDQwIDkzNyAzODEgODQwLjVRMzIyIDc0NCAzMjIgNTY0WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzMxLjgxNjQwNiA0My4yMzc1MDApIHNjYWxlKDAuMDA3ODEyNTAwIC0wLjAwNzgxMjUwMCkiIGZpbGw9IiMxNzIwMzMiPjwvcGF0aD48L3N2Zz4=" alt="mermaid diagram"></p>
+<h2 id="why-this-works-so-well"><a class="header" href="#why-this-works-so-well">Why this works so well</a></h2>
+<p>Matcaps are cheap: one texture fetch replaces every light, shadow, and
+material-response calculation. They are also <strong>art-directable</strong>: a matcap is an image, so an
+artist can paint the exact look they want, and the viewport reproduces it
+faithfully.</p>
+<p>They are perfect for a modeling viewport, where the goal is legibility rather
+than physical accuracy. A matcap gives consistent, readable shading from every
+angle without depending on scene lights that the user may not have set up.</p>
+<p>The catch is that the lighting is frozen. Rotate an object and the highlight
+does not move relative to the world; it sticks to the object’s surface
+orientation. There are no cast shadows and no interaction between objects. A
+matcap is a costume, not a simulation.</p>
+<h2 id="the-disc-mapping"><a class="header" href="#the-disc-mapping">The disc mapping</a></h2>
+<p>A matcap image is usually square. The inscribed circle holds the sphere; the
+corners are unused (often filled with the background color).</p>
+<p>To sample it, map the normal’s <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math> from <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[-1, 1]</annotation></semantics></math> to <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0, 1]</annotation></semantics></math>:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo>=</mo><mn>0.5</mn><mo>+</mo><mn>0.49</mn><mtext> </mtext><msub><mi>n</mi><mi>x</mi></msub><mo separator="true">,</mo><mspace width="2em"></mspace><mi>v</mi><mo>=</mo><mn>0.5</mn><mo>+</mo><mn>0.49</mn><mtext> </mtext><msub><mi>n</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">
+u = 0.5 + 0.49 , n_x, \qquad v = 0.5 + 0.49 , n_y
+</annotation></semantics></math></p>
+<p>The <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.49</mn></mrow><annotation encoding="application/x-tex">0.49</annotation></semantics></math> rather than <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn></mrow><annotation encoding="application/x-tex">0.5</annotation></semantics></math> keeps the coordinate just inside the circle, away
+from the edge where filtering would bleed in background pixels.</p>
+<p>Because only <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n_{xy}</annotation></semantics></math> matter, a normal tilted toward the viewer and one tilted
+away with the same <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math> map to the same texel; the image cannot tell them
+apart. That is why back faces must be flipped first (Chapter 6).</p>
+<h2 id="matcap-versus-environment-map"><a class="header" href="#matcap-versus-environment-map">Matcap versus environment map</a></h2>
+<p>It helps to contrast a matcap with an <strong>environment map</strong>. An environment map
+stores incoming light in every direction, and shading computes a reflection
+vector to look it up. A matcap folds the reflection <em>and</em> the material response
+into one image indexed directly by the normal. It is less flexible and far
+cheaper.</p>
+<p>Clay’s hair shader actually uses a reflection-like computation, because a hair
+strand has no surface normal in the usual sense. We will see that in Chapter 17.</p>
+<h2 id="in-clay"><a class="header" href="#in-clay">In Clay</a></h2>
+<p>Clay uses Blender’s 24 built-in matcaps, stored as one texture array
+(Chapter 11 will dig into the GPU side). The shading lookup itself is one line
+of GLSL:</p>
+<pre><code class="language-glsl">vec3 col = texture(matcaps, vec3(texco, matcap_index)).rgb;
+</code></pre>
+<p>The next chapter unpacks how <code>texco</code> is computed, rotated, and post-processed.</p>
+<h2 id="exercise"><a class="header" href="#exercise">Exercise</a></h2>
+<ol>
+<li>For a unit sphere, what normal corresponds to the center of the matcap
+image? To the leftmost point of the disc?</li>
+<li>Why is the matcap’s lighting independent of the camera’s orientation?
+(Hint: think about which space the normal lives in.)</li>
+<li>Name one artifact you would expect when a matcap designed for a sphere is
+applied to a flat plane. What about a sharp cube edge?</li>
+</ol>
+<h2 id="summary"><a class="header" href="#summary">Summary</a></h2>
+<p>A matcap is a pre-rendered lit sphere used as a normal-indexed lookup table.
+It replaces real lighting with a texture fetch, which is cheap and
+art-directable but completely static. The normal’s <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math> maps onto the disc,
+scaled slightly inward to avoid the edge.</p>
+<h2 id="whats-next"><a class="header" href="#whats-next">What’s next</a></h2>
+<p>We know what a matcap is. Now let’s read the exact shading path Clay uses:
+rotation, lookup, ambient occlusion tint, hue shift, and edge highlight.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../topics/08_Color_and_Hue_Shifts.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../topics/10_Shading_with_Matcaps_in_Clay.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../topics/08_Color_and_Hue_Shifts.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../topics/10_Shading_with_Matcaps_in_Clay.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-c2a407aa.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
